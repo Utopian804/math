@@ -1,0 +1,13 @@
+# 实验记录
+
+## 扩展公开的 18 行 20 列表
+
+原数据由 Christopher Smolen 的 ca-tools 项目提供，基于 Chateauneuf–Kreher 构造，检验的两个文件为 18×20、19×22。表数据按 CC BY 4.0 使用，来源、方法及原作者列于[原始记录](https://github.com/chrispbsmolen/ca-tools/tree/4f4425188feed0ca6ebdcfc53aa802a1a5859f99/table/arrays)与[数据授权](https://github.com/chrispbsmolen/ca-tools/blob/main/LICENSE-DATA)。
+
+Windows、Python 3.12、NumPy。项目根目录执行 `python src/seed_extension.py data`。实测输出见 data/seed_extension.txt。程序先独立遍历公开 18×20 的 1,140 组列和 19×21 的 1,330 组列，每组均出现 8 种状态。两份原始输入的 SHA-256 在输出中。
+
+固定原表的 20、19、18、17 或 16 列，对应检查 1、20、190、1140、4845 个子表。新列与其反码等价，因此遍历首项为零的全部 131,072 个候选。对于每一对固定列，每个交集必须被新列分为非空的两边。递归添加多列时，另查含两列或三列新列的三列组。无一固定子表能补足 21 列。这是关于指定矩阵的穷举，其他矩阵仍有可能。
+
+## 十二行七列的分类
+
+执行 `python src/paired_cores.py data/paired_cores.json`，需要 igraph 1.0.0。只枚举平衡列，首行固定为 0（等价于逐列取反），允许行置换和列的带符号置换。递归添加列，要求所有已有三元组均被覆盖、已有列对交集大小在 2 至 4 之间，这是每个可扩展者的必要条件。图顶点分为行和文字两色，每个变量的两个文字相连，每行连到该变量对应的一个文字，因此图同构恰好代表允许的等价变换。按宽度 1 至 7 的等价类数依次为 1、2、3、8、8、9、2。两种七列核心可单独加入的第八个平衡列（取反算一种）分别只有 1、4 个。PROOF.md 提供不依赖这一程序的七对排除论证。

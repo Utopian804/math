@@ -1,0 +1,9 @@
+CA_18_3_20_2.txt 18 20 cd5636aa5903646e7e21e6c4f1f3ba47bea8073110123d4f29286fa5cd4ef370
+18x20 triples 1140
+CA_19_3_22_2.txt 19 22 45549297c0f8db30705f301d3c98eef3e999238bf37085c433cd2bbb672af999
+19x21 triples 1330
+removed 0 cores 1 max_pool 0 pools_with_enough 0 solution False seconds 0.217
+removed 1 cores 20 max_pool 3 pools_with_enough 20 solution False seconds 0.222
+removed 2 cores 190 max_pool 6 pools_with_enough 190 solution False seconds 0.29
+removed 3 cores 1140 max_pool 9 pools_with_enough 1140 solution False seconds 0.916
+removed 4 cores 4845 max_pool 18 pools_with_enough 4845 solution False seconds 6.063
