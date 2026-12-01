@@ -1,0 +1,26 @@
+# Local caches and builds
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+.cache/
+*.obj
+*.exe
+*.pdb
+*.aux
+*.log
+*.out
+*.toc
+
+# Local credentials and private exports
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+application_default_credentials.json
+service-account*.json
+billing-export*/
