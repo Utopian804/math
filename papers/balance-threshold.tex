@@ -17,18 +17,17 @@ with two excess rows}
 Let \(N=4\lambda+2\), where \(\lambda\) is a positive integer. Suppose each
 pair of columns in an \(N\)-row binary array realizes each of its four
 patterns at least \(\lambda\) times. We prove that an unbalanced column
-forces the number of columns to be at most \(N+1\). If a skew Hadamard
-matrix of order \(v\ge4\) exists, the bound is attained for
-\(N=2v-2\), even with exactly one unbalanced column. Thus the bound is
-sharp for infinitely many indices. The proof compares the row and column
-Gram matrices and uses the two excess rows to determine the inner products
-involving an unbalanced column. The construction joins a known balanced
-design on \(v-2\) rows to orthogonal contrasts on \(v\) rows. We also
-characterize maximizers whose balanced columns occur in pairs on the
-larger block and show that this pairing is impossible at even index.
-Balancing the exceptional column also produces, at each skew order,
-two inequivalent balanced designs distinguished by column-deletion ranks.
-Permuting the matches between the blocks yields at least
+forces the number of columns to be at most \(N+1\). Whenever there is
+a Hadamard matrix of order \(N+2\), an ordered change of entries after
+deleting two rows attains the bound with exactly one unbalanced column.
+This determines the extremum for \(1\le\lambda\le597\) and for infinitely
+many larger indices. We also characterize maximizers whose balanced columns occur in pairs on the
+larger block. At even index, fully paired arrays have width at most
+\(N-3\), attained whenever a Hadamard matrix of order \(2\lambda\)
+exists. Increasing the width by even one column beyond \(N-3\) forces
+at least order \(N^{2/3}\) singleton groups.
+For a skew Hadamard order \(v\ge8\) with \(N=2v-2\),
+permuting matches between blocks yields at least
 \(\exp((1-o(1))v\log v)\) inequivalent unbalanced extremizers along
 these orders, and the same lower bound for balanced designs with one
 rank-reducing column deletion.
@@ -49,10 +48,10 @@ counts for each of its two levels.
 
 \begin{theorem}\label{main}
 For every integer \(\lambda\ge1\), \(U_\lambda\le4\lambda+3\).
-If a skew Hadamard matrix of order \(2\lambda+2\) exists, then
+If a Hadamard matrix of order \(4\lambda+4\) exists, then
 \(U_\lambda=4\lambda+3\), with a maximizing array having exactly one
-unbalanced column. In particular equality holds for \(\lambda=2^s-1\),
-for every \(s\ge1\).
+unbalanced column. In particular equality holds for every
+\(1\le\lambda\le597\) and whenever \(2\lambda+1\) is an odd prime power.
 \end{theorem}
 
 The prescribed column margins matter here. Cheng and Tang \cite{ct} and
@@ -121,7 +120,63 @@ If \(m=3\), they span the entire ambient space, yet every balanced column
 is nonzero and orthogonal to that span. This exhausts the possibilities.
 \end{proof}
 
-\section{A family attaining the bound}
+\section{Attainment from an ordinary Hadamard matrix}
+Deleting rows and a column of a normalized Hadamard matrix is a
+standard source of nearly orthogonal designs \cite[\S2]{chai}.
+Bush \cite{bush} studies the two-row deletion and the resulting
+partition. Writing \(q=2\lambda+1\), before the entry changes below
+the two-row, one-column deletion has \(q(q+1)\)
+orthogonal pairs of distinct columns; afterwards it has only \(2q\).
+Thus the changes cannot be effected by permutations and sign changes
+of entire rows or columns.
+The following ordered choice of entries to change achieves the required
+coverage while leaving precisely one column unbalanced.
+
+\begin{proof}[Proof of attainment in Theorem~\ref{main}]
+Put \(q=2\lambda+1\), so \(N=2q\). In a Hadamard matrix of order
+\(2q+2\), multiply columns by signs to make the first row all ones.
+The second row partitions the columns into two classes of size
+\(q+1\). Delete these two rows. Orthogonality before deletion implies
+that inner products within each class are now \(-2\), while cross-class
+inner products are zero. Choose a column in one class and multiply
+rows by signs so that this column is constantly \(-1\). Remove it.
+The remaining columns in its class, denoted \(u_0,\ldots,u_{q-1}\),
+have sum two. The other class consists of \(q+1\) balanced columns.
+
+Keep \(u_0\) and put its negative positions in any fixed order. For
+each \(j>0\), change the first positive entry of \(u_j\) among those
+positions to \(-1\); call its position \(r_j\) and the resulting
+column \(v_j\). The chosen position exists: the two negative supports
+have equal size, and they differ because \(\langle u_0,u_j\rangle=-2\).
+Each \(v_j\) is balanced. Its inner product with \(u_0\) goes from
+\(-2\) to zero, and its inner products with the opposite class go
+from zero to \(\pm2\). If \(r_i=r_j\), their joint change preserves
+the inner product \(-2\). If \(r_i\) precedes \(r_j\), then
+\(u_j(r_i)=-1\), giving
+\[
+ \langle v_i,v_j\rangle=-2-2\big(u_j(r_i)+u_i(r_j)\big)\in\{-2,2\}.
+\]
+Consequently every mixed pair has inner product zero and every
+balanced pair has absolute inner product two. With the given margins,
+each pair realizes the four patterns \(\lambda,\lambda,\lambda+1,
+\lambda+1\) times in some order. There are \(2q+1=N+1\) columns.
+
+Egan et al.\ \cite{egan} list \(2396\) as the first unresolved Hadamard
+order divisible by four. For \(1\le\lambda\le597\) the required order
+is at most \(2392\). For every odd prime power \(q\ge3\), the Paley
+constructions give a Hadamard matrix of order \(2(q+1)\), directly
+for \(q\equiv1\pmod4\) and by doubling order \(q+1\) for
+\(q\equiv3\pmod4\) \cite{paley}.
+\end{proof}
+
+A final change of a positive entry of \(u_0\) makes the entire array
+balanced and changes its zero inner products to \(\pm2\). Thus the
+existence of an ordinary Hadamard matrix of order \(N+2\) suffices
+for the balanced width bound \(B(N,2)\ge N+1\) as well. Morales et
+al.\ \cite{mba} obtain the same implication assuming a skew-type
+Hadamard matrix of that order.
+
+\section{A paired construction attaining the bound}
 Signed block doubling has earlier uses in supersaturated design
 \cite{ts}. Here the blocks have unequal lengths, and the extra column
 distinguishing them realizes the prescribed imbalance.
@@ -152,7 +207,12 @@ It equals \(-2\) when the signs agree and has absolute value two otherwise.
 The inner product with column \(r\) is \(-1+s_jQ_{jr}=-2\).
 \end{proof}
 
-\begin{proof}[Proof of attainment in Theorem~\ref{main}]
+\begin{corollary}\label{skewfamily}
+If there is a skew Hadamard matrix of order \(v=2\lambda+2\), there
+is an extremizer with \(N\) balanced columns paired on a block of
+\(v\) rows and one unbalanced column.
+\end{corollary}
+\begin{proof}
 Set \(v=2\lambda+2\). Use row sign changes to make the first column
 of a Hadamard matrix of order \(v\) all ones. Its other columns \(f_j\)
 are balanced and orthogonal. Take \(e_j\) from Lemma~\ref{ingredient}
@@ -211,7 +271,7 @@ At odd index, \(a\equiv2\pmod4\), so \(u=\pm2\) and \(w=0\).
 With full pairing there are \(N/2=b-1\) mutually orthogonal
 balanced columns \(f_i\) of length \(b\). Adjoining the all-ones column
 gives the required Hadamard matrix. The converse is the block construction
-already checked in the proof of Theorem~\ref{main}, which only uses these
+already checked in the proof of Corollary~\ref{skewfamily}, which only uses these
 two ingredients. At even index, \(b\equiv2\pmod4\), so \(u=0\).
 The vectors \(e_i\) are mutually orthogonal in the \((a-1)\)-dimensional
 space orthogonal to \(\one_a\). If \(r\) groups are pairs, the
@@ -226,6 +286,72 @@ Their long-block vectors then have pairwise inner products at most
 \(6(a+2)+30(2-a)=72-24a<0\), since even index gives \(a\ge4\).
 Hence \(r\le a-3\).
 \end{proof}
+
+\section{Even indices: a gap in the number of singletons}
+Keep the blocks of sizes \(a=2\lambda\) and \(b=a+2\) defined by the
+unique unbalanced column, and assume \(\lambda\) is even. The same
+grouping on the larger block applies at any width. In this section a
+singleton is a balanced column that is alone in its group.
+
+\begin{theorem}\label{even-frontier}
+A fully paired array has width at most \(N-3\). Such an array of width
+\(N-3\) exists if and only if a Hadamard matrix of order \(a\) exists.
+For \(h\in\{0,1,2,3\}\), consider any array of width \(N+1-h\) having
+exactly one unbalanced column. With \(r\) pairs, put \(d=a-1-r\) and
+\(t=4-h\). The number of singletons is \(s=2d+t\), and
+\[
+       ta-2d \ \le\ 2\sqrt{d(d+t)(2d+t-1)}.
+\]
+For fixed \(h\), any sequence of these arrays with \(a\to\infty\)
+satisfies \(\liminf s/a^{2/3}\ge (4-h)^{2/3}\).
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{pairing}, the \(r\) short-block vectors from pairs
+are mutually orthogonal and balanced, so \(r\le a-1\).
+Full pairing gives width \(1+2r\le2a-1=N-3\).
+At equality these vectors and the all-ones column give a Hadamard matrix.
+Conversely, take the \(a-1\) nonconstant columns \(e_i\) of a Hadamard
+matrix normalized to have an all-ones column. Set
+\(f_i=(e_i,1,-1)\), and take \((e_i,f_i),(-e_i,f_i)\) together with
+the block indicator. Each block of each paired column is balanced.
+The two members of a pair have inner product two. Between pairs the
+short-block contribution is zero and the long-block contribution is
+two. The four cell counts therefore meet the required index.
+
+Let \(Z\) be the \(N\)-by-\(s\) matrix of singleton columns and \(C\)
+its restriction to the short block. Counting columns gives
+\(s=N-h-2r=2d+t\). Every column of \(C\) is orthogonal both to
+\(\one_a\) and to the \(r\) pair vectors, hence
+\(\operatorname{rank}C\le d\). Choose an orthogonal projection \(P\) of
+rank \(d\) in \(\mathbb R^s\) whose image contains the row space of \(C\).
+Write \(Z^\top Z=NI_s+2S\), where the diagonal of \(S\) is zero and
+its other entries are signs. Positivity of the Gram matrix on the
+remaining rows gives
+\[
+ as=\tr(PC^\top C)\le \tr(PZ^\top Z)
+   =Nd+2\tr\big((P-\tfrac ds I_s)S\big)
+   \le Nd+2\sqrt{d(s-d)(s-1)}.
+\]
+The last inequality is Cauchy--Schwarz for matrix entries, using
+\(\|P-(d/s)I_s\|_F^2=d(1-d/s)\) and
+\(\|S\|_F^2=s(s-1)\). Substitution gives the claimed inequality.
+For the asymptotic statement, along any subsequence for which
+\(d/a^{2/3}\) stays bounded we have \(d/a\to0\) and the inequality
+forces \(d\to\infty\). Dividing by \(a\) gives
+\(\liminf d/a^{2/3}\ge (t^2/8)^{1/3}\) on that subsequence. The
+bound is immediate on subsequences where the ratio tends to infinity.
+Since \(s=2d+t\), the stated constant follows.
+\end{proof}
+
+Thus \(N-3\le U_\lambda\le N+1\) at every even index for which
+a Hadamard matrix of order \(2\lambda\) exists, including infinitely
+many powers of two. At the lower endpoint full pairing is possible;
+one column above it, the number of singletons must grow. For example,
+at \(\lambda=128\) the theorem supplies a fully paired array of width
+511 on 514 rows by a Hadamard matrix of order 256. Arrays of widths
+512 and 515 on those rows exist by Theorem~\ref{main} and column
+restriction. With exactly one unbalanced column they must have at
+least 37 and 96 singletons, respectively.
 
 \section{Two inequivalent balanced designs}
 \begin{corollary}
@@ -282,7 +408,8 @@ and sign changes. This proves inequivalence, including when $v=4$.
 
 \section{Counting inequivalent extremizers}
 Double-coset counting of glued designs has a precedent in Hadamard
-design theory \cite{merchant}. Here the unbalanced column identifies
+design theory \cite[Fact~3.4]{merchant}; see also
+\cite[Lemma~3.1]{merchantmany}. Here the unbalanced column identifies
 the two blocks intrinsically. This permits a lower bound from one
 fixed pair of ingredients.
 \begin{theorem}
@@ -360,7 +487,7 @@ B(N,2)\le K_\lambda(N)\le\max\{B(N,2),N+1\}.
 For example, the published value \(B(18,2)=19\) \cite{mba} gives
 \(K_4(18)=19\).
 
-Two small even indices are outside the skew Hadamard hypothesis:
+Two small even indices are outside the paired skew Hadamard hypothesis:
 orders \(6\) and \(10\) cannot be Hadamard orders. In each case
 the unbalanced upper bound is nevertheless attained. Here are explicit
 column supports in hexadecimal, with the least significant bit
@@ -392,12 +519,18 @@ attainment of \(U_\lambda=N+1\) at the remaining indices and
 the classification of the extremizers.
 
 \paragraph{Verification and AI disclosure.}
-Both parts of the main theorem are proved above. The program
+The direct construction for arbitrary input Hadamard matrices is
+implemented in \path{src/ordered_hadamard.py}. Using matrices of
+orders 668 and 2392 from the archive of Egan et al.\ \cite{egan},
+we checked input orthogonality and all four cell counts of every
+output pair at indices 166 and 597, respectively. The program
 \path{src/column_skew_family.py} generates and checks examples from the
 infinite family. The independent script \path{src/check_balance_witnesses.py}
 counts the four cells of every column pair in the small certificates.
 The files \path{proofs/HighIndex.lean} and \path{proofs/Pairing.lean}
-check finite-sum and integer arguments in Lean~4. The rank calculation
+check finite-sum and integer arguments in Lean~4.
+\path{proofs/OrderedFlip.lean} verifies the local ordered-entry changes
+and their effects on column sums and inner products. The rank calculation
 can be reproduced for small orders with \path{src/column_rank_profile.py}.
 The full proofs, including the construction, are given in the text.
 The project owner set the
@@ -405,7 +538,7 @@ research criteria and resource limits. Codex and collaborating Codex
 agents developed the arguments, wrote the programs and prepared this
 draft. No human author or institutional affiliation has been assigned.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{ct} C.-S. Cheng and B. Tang,
 \href{https://academic.oup.com/biomet/article-abstract/88/4/1169/226085}{Upper bounds on the number of columns in supersaturated designs},
 \emph{Biometrika} \textbf{88} (2001), 1169--1174.
@@ -426,5 +559,20 @@ CanaDAM 2019, conference abstract.
 \bibitem{merchant} E. Merchant,
 \href{https://doi.org/10.1007/s10801-006-0012-9}{Structure and automorphism groups of Hadamard designs},
 \emph{Journal of Algebraic Combinatorics} \textbf{24} (2006), 137--155.
+\bibitem{merchantmany} E. Merchant,
+\href{https://doi.org/10.1007/s10623-005-6346-9}{Exponentially many Hadamard designs},
+\emph{Designs, Codes and Cryptography} \textbf{38} (2006), 297--308.
+\bibitem{chai} F.-S. Chai, A. Das, R. Singh and J. Stufken,
+\href{https://www.ssca.org.in/media/6_Vol._18_No._2_2020_Stufken.pdf}{Discriminating between superior \(UE(s^2)\)-optimal supersaturated designs},
+\emph{Statistics and Applications} \textbf{18} (2020), no.~2, 67--74.
+\bibitem{paley} R. E. A. C. Paley,
+\href{https://doi.org/10.1002/sapm1933121311}{On orthogonal matrices},
+\emph{Journal of Mathematics and Physics} \textbf{12} (1933), 311--320.
+\bibitem{egan} R. Egan, I. S. Kotsireas, S. London and P. \'O Cath\'ain,
+\href{https://arxiv.org/pdf/2610.27175v2}{Recent progress in the construction of Hadamard matrices},
+arXiv:2610.27175v2 (2026), pp.~2, 10.
+\bibitem{bush} K. A. Bush,
+\href{https://doi.org/10.1017/S1446788700009502}{An inner orthogonality of Hadamard matrices},
+\emph{Journal of the Australian Mathematical Society} \textbf{12} (1971), 242--248.
 \end{thebibliography}
 \end{document}

@@ -27,6 +27,7 @@ def check(rows, lam):
 if __name__ == "__main__":
     root=Path(__file__).resolve().parents[1] / "data"
     for lam,filename in [(1,"column_mixed_1_7.txt"),(2,"column_mixed_2_11.txt"),
-                         (3,"column_mixed_3_15_23.txt"),(4,"column_mixed_4_19.txt")]:
+                         (3,"column_mixed_3_15_23.txt"),(4,"column_mixed_4_19.txt"),
+                         (6,"even_index_six_27.txt"),(8,"even_index_eight_35.txt")]:
         rows=[list(map(int,s.split())) for s in (root/filename).read_text().splitlines() if s.strip()]
         check(rows,lam)

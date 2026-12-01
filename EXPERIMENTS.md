@@ -1,8 +1,21 @@
 # 实验记录
 
-## 论文结果的复现
+## 普通 Hadamard 阵到精确最优表
 
-在项目根目录运行以下命令。前三项仅用 Python 3.10 及以上版本的标准库，复测使用 3.12。第一条读取保存的四份矩阵，直接统计每一对列的四种情况，并检查恰好有一列不平衡。第二条用代数构造生成新的阵列，参数是斜 Hadamard 矩阵的阶。一般定理由论文中的证明给出。
+在根目录运行 `python src/ordered_hadamard.py --order 28` 就能从 28 阶母阵得到 26×27 的最优表。程序先比较母阵所有行对，再在生成的二元表中逐对计算四种设置的次数。内置的简单构造支持部分阶数，其他普通 Hadamard 阵可用 `--input` 读入方形的 +1/−1 文本矩阵。
+
+另用 Egan 等人公开的矩阵实际重放了 668、2392 两阶。原始 PNG 是一像素一个数、仅含两色的矩阵数据。下载到临时目录，安装 Pillow 后运行 `python src/ordered_hadamard.py --image Hadamard_2392.png`。两个输入的 SHA-256 如下，外部原始文件未随项目上传。[作者的矩阵库](https://www.math74.com/Hadamard/) · [核验记录](data/ordered_archive_checks.txt)
+
+| 公开输入 | SHA-256 | 本地产生并核查的最优表 |
+|---|---|---|
+| [668 阶](https://www.math74.com/Hadamard/00/Hadamard_0668.png) | `6c4336d108c6ba4a553d5449855b419fae9ee5d4aad4882a98aa8a6d35fcf0a8` | λ=166，666 行、667 列 |
+| [2392 阶](https://www.math74.com/Hadamard/02/Hadamard_2392.png) | `edf97aa1a1499500a47a706719396c13d5ed0d68b061c30521ffcffd3293be7e` | λ=597，2390 行、2391 列 |
+
+**早期的独立构造。** `python src/even_index_six.py` 固定一个特殊列和 14 个平衡列，枚举与它们相容的 880 个候选，在 164,224 条兼容边中找到 12 个能一同加入的列。由此得到与普通 Hadamard 构造相独立的 26×27 证书。`data/even_index_eight_35.txt` 是另一份按二次特征母阵搜索得到的 34×35 证书。直接检查这些表，无须再执行搜索。另一个在保留所有原有列时已无法加列、却比真正上限少两列的无穷族，以及候选列在偶数指标下的限制，详见[正构造](research/even-constructions.md)和[偶数指标的证明](research/even-rigidity.md)。
+
+## 其余构造、证书与论文排版
+
+在项目根目录运行以下命令。前三项仅用 Python 3.10 及以上版本的标准库，复测使用 3.12。第一条读取保存的六份矩阵，直接统计每一对列的四种情况，并检查恰好有一列不平衡。第二条用代数构造生成新的阵列，参数是斜 Hadamard 矩阵的阶。一般定理由论文中的证明给出。
 
 ```sh
 python src/check_balance_witnesses.py
@@ -11,7 +24,7 @@ python src/column_rank_profile.py 16
 tectonic papers/balance-threshold.tex
 ```
 
-四个证书的输出在 [data/balance_witness_check.txt](data/balance_witness_check.txt)。构造已测试阶数 4、8、16、32、64、128。32 阶给出 λ=15 的 62×63 表。第三条命令用精确分数运算核对两类 30×31 平衡表：秩都为 29，前者删去任意列秩均不变，后者有且仅有一列删去后秩下降。Lean 4.8.0 的命令和具体核验范围见 [proofs/README.md](proofs/README.md)。Tectonic 0.17.0 生成英文 PDF，第一次运行可能需要联网取得 TeX 排版文件。
+六个证书的输出在 [data/balance_witness_check.txt](data/balance_witness_check.txt)。构造已测试阶数 4、8、16、32、64、128。32 阶给出 λ=15 的 62×63 表。第三条命令用精确分数运算核对两类 30×31 平衡表：秩都为 29，前者删去任意列秩均不变，后者有且仅有一列删去后秩下降。Lean 4.8.0 的命令和具体核验范围见 [proofs/README.md](proofs/README.md)。Tectonic 0.17.0 生成英文 PDF，第一次运行可能需要联网取得 TeX 排版文件。
 
 运行 `python src/column_count_check.py` 还可完整计算 14×15 的一个固定配对族。它尝试全部 5,040 种匹配，根据行、列置换和列翻转去重，两种独立的计数方法都得到 5 种。这是该固定族中的数量。
 
