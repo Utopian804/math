@@ -1,0 +1,4 @@
+cycles=2 j=0 h=8 orbits=0 pairs=0 triples=0 fourth_candidates=0 solutions=0
+cycles=2 j=1 h=3 orbits=3970 pairs=169580 triples=0 fourth_candidates=0 solutions=0
+cycles=2 j=1 h=4 orbits=4115 pairs=180440 triples=0 fourth_candidates=0 solutions=0
+cycles=3 j=1 h=3 orbits=6490 pairs=464510 triples=13650 fourth_candidates=0 solutions=0

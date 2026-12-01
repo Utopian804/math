@@ -1,0 +1,83 @@
+[
+  {
+    "cycles": 5,
+    "stationary_rows": 3,
+    "fixed_columns": 3,
+    "cases": 3,
+    "EXHAUSTIVE": 1,
+    "LIMIT": 2,
+    "SAT": 0
+  },
+  {
+    "cycles": 4,
+    "stationary_rows": 6,
+    "fixed_columns": 3,
+    "cases": 126,
+    "EXHAUSTIVE": 82,
+    "LIMIT": 44,
+    "SAT": 0
+  },
+  {
+    "cycles": 3,
+    "stationary_rows": 9,
+    "fixed_columns": 3,
+    "cases": 672,
+    "EXHAUSTIVE": 560,
+    "LIMIT": 112,
+    "SAT": 0
+  },
+  {
+    "cycles": 3,
+    "stationary_rows": 9,
+    "fixed_columns": 6,
+    "cases": 672,
+    "EXHAUSTIVE": 557,
+    "LIMIT": 115,
+    "SAT": 0
+  },
+  {
+    "cycles": 3,
+    "stationary_rows": 9,
+    "fixed_columns": 9,
+    "cases": 672,
+    "EXHAUSTIVE": 550,
+    "LIMIT": 122,
+    "SAT": 0
+  },
+  {
+    "cycles": 3,
+    "stationary_rows": 9,
+    "fixed_columns": 0,
+    "cases": 17,
+    "EXHAUSTIVE": 17,
+    "LIMIT": 0,
+    "SAT": 0
+  },
+  {
+    "cycles": 4,
+    "stationary_rows": 6,
+    "fixed_columns": 0,
+    "cases": 30,
+    "EXHAUSTIVE": 30,
+    "LIMIT": 0,
+    "SAT": 0
+  },
+  {
+    "cycles": 5,
+    "stationary_rows": 3,
+    "fixed_columns": 0,
+    "cases": 30,
+    "EXHAUSTIVE": 30,
+    "LIMIT": 0,
+    "SAT": 0
+  },
+  {
+    "cycles": 6,
+    "stationary_rows": 0,
+    "fixed_columns": 0,
+    "cases": 6,
+    "EXHAUSTIVE": 6,
+    "LIMIT": 0,
+    "SAT": 0
+  }
+]

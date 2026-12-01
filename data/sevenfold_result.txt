@@ -1,0 +1,1 @@
+orbit_size=7 row_cycles=7,7,1,1,1,1 valid_orbits=1708 compatible_pairs=2044 candidate_triangles=0 solutions=0

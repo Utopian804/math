@@ -1,0 +1,10 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+'HighIndex.balance_from_gram_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighIndex.gram_energy_identity' depends on axioms: [Quot.sound, propext, Classical.choice]
+'HighIndex.even_gram_has_no_integer_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighIndex.skew_offdiagonal' does not depend on any axioms
+'HighIndex.gram_mass_identity' depends on axioms: [Quot.sound, propext, Classical.choice]
+'HighIndex.sign_mass_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0
+source_sha256=a1bfed0417cbea8a623fde845334a48795ccacaff63c8ed67667dd8c0a9493a8
+windows_toolchain_zip_sha256=1fcdf243d8f7e9ce36a491d9e7b122ca6526cdf34afeb6f322e03653e865c224

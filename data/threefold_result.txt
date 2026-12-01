@@ -1,0 +1,7 @@
+orbits 9540
+1,1,1,3 eligible=774 visits=769 prefix=2 status=EXHAUSTIVE
+1,1,2,2 eligible=2280 visits=9406 prefix=4 status=EXHAUSTIVE
+1,1,3,1 eligible=3576 visits=145984 prefix=5 status=EXHAUSTIVE
+1,2,1,2 eligible=2552 visits=68261 prefix=4 status=EXHAUSTIVE
+1,2,2,1 eligible=3662 visits=254055 prefix=4 status=EXHAUSTIVE
+2,1,1,2 eligible=906 visits=2557 prefix=3 status=EXHAUSTIVE

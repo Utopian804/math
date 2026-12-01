@@ -1,0 +1,18 @@
+orbits 22968
+0,1,1,1 h=0 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=1 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=2 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=3 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=4 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=5 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=6 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=7 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,1,1 h=8 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE
+0,1,2,0 h=1 eligible=1016 visits=51677 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=2 eligible=1512 visits=83493 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=3 eligible=1736 visits=98283 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=4 eligible=1800 visits=102995 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=5 eligible=1736 visits=89355 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=6 eligible=1512 visits=59163 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=7 eligible=1016 visits=27455 prefix=3 status=EXHAUSTIVE
+0,1,2,0 h=8 eligible=0 visits=0 prefix=1 status=EXHAUSTIVE

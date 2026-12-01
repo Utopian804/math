@@ -1,0 +1,21 @@
+{
+  "templates": [
+    {
+      "skipped": "not enough different top columns"
+    },
+    {
+      "skipped": "not enough different top columns"
+    },
+    {
+      "pair_permutations": 48,
+      "insufficient": 45,
+      "full_search": 90
+    },
+    {
+      "skipped": "not enough different top columns"
+    },
+    {
+      "skipped": "not enough different top columns"
+    }
+  ]
+}

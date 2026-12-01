@@ -1,0 +1,119 @@
+{
+  "self_valid_orbits": 9540,
+  "reports": [
+    {
+      "weight_counts": [
+        1,
+        1,
+        1,
+        3
+      ],
+      "neighbors": 774,
+      "surviving_prefixes": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "weight_counts": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "neighbors": 2280,
+      "surviving_prefixes": [
+        0,
+        1,
+        540,
+        24,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "weight_counts": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "neighbors": 2552,
+      "surviving_prefixes": [
+        0,
+        1,
+        1593,
+        1178,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "weight_counts": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "neighbors": 906,
+      "surviving_prefixes": [
+        0,
+        1,
+        240,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "weight_counts": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "neighbors": 3576,
+      "surviving_prefixes": [
+        0,
+        1,
+        2199,
+        5760,
+        48,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "weight_counts": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "neighbors": 3662,
+      "surviving_prefixes": [
+        0,
+        1,
+        2718,
+        12188,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
