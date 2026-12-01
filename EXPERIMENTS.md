@@ -13,6 +13,8 @@ tectonic papers/balance-threshold.tex
 
 四个证书的输出在 [data/balance_witness_check.txt](data/balance_witness_check.txt)。构造已测试阶数 4、8、16、32、64、128。32 阶给出 λ=15 的 62×63 表。第三条命令用精确分数运算核对两类 30×31 平衡表：秩都为 29，前者删去任意列秩均不变，后者有且仅有一列删去后秩下降。Lean 4.8.0 的命令和具体核验范围见 [proofs/README.md](proofs/README.md)。Tectonic 0.17.0 生成英文 PDF，第一次运行可能需要联网取得 TeX 排版文件。
 
+运行 `python src/column_count_check.py` 还可完整计算 14×15 的一个固定配对族。它尝试全部 5,040 种匹配，根据行、列置换和列翻转去重，两种独立的计数方法都得到 5 种。这是该固定族中的数量。
+
 低阶矩阵的发现过程和种子见[两列切分笔记](research/column-structure.md)。三阶问题另有[重复列与对称性实验](research/paired-and-symmetry.md)和[局部搜索](research/constructive-search.md)，其中每项结果都以所搜索的范围为限。
 
 ## 扩展公开的 18 行 20 列表

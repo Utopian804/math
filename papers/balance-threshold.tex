@@ -193,7 +193,7 @@ pairs if and only if there exist both a Hadamard matrix of order \(b\)
 and \(b-1\) balanced sign columns of length \(a\) with absolute pairwise
 inner products two. Every fully paired array has the block form of the
 preceding construction, up to ordering and sign choices. At even index,
-at most \(a-1\) groups can be pairs; in particular full pairing is
+at most \(a-3\) groups can be pairs; in particular full pairing is
 impossible.
 \end{theorem}
 \begin{proof}
@@ -214,8 +214,17 @@ gives the required Hadamard matrix. The converse is the block construction
 already checked in the proof of Theorem~\ref{main}, which only uses these
 two ingredients. At even index, \(b\equiv2\pmod4\), so \(u=0\).
 The vectors \(e_i\) are mutually orthogonal in the \((a-1)\)-dimensional
-space orthogonal to \(\one_a\). This allows at most \(a-1\) pairs,
-whereas full pairing would require \(b-1=a+1\).
+space orthogonal to \(\one_a\). If \(r\) groups are pairs, the
+\(N-2r\) remaining columns belong to singleton groups. Comparing any
+such column to both members of a pair gives the same two squared
+equations; its short-block vector is therefore orthogonal to every
+\(e_i\). Thus \(r\le a-1\), and equality leaves no room for a nonzero
+short-block vector of a singleton. If \(r=a-2\), the six singletons
+have short-block vectors on one line. Orient them to agree there.
+Their long-block vectors then have pairwise inner products at most
+\(2-a\). The squared norm of their sum is at most
+\(6(a+2)+30(2-a)=72-24a<0\), since even index gives \(a\ge4\).
+Hence \(r\le a-3\).
 \end{proof}
 
 \section{Two inequivalent balanced designs}
