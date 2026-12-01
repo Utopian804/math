@@ -1,5 +1,20 @@
 # 实验记录
 
+## 论文结果的复现
+
+在项目根目录运行以下命令。前三项仅用 Python 3.10 及以上版本的标准库，复测使用 3.12。第一条读取保存的四份矩阵，直接统计每一对列的四种情况，并检查恰好有一列不平衡。第二条用代数构造生成新的阵列，参数是斜 Hadamard 矩阵的阶。一般定理由论文中的证明给出。
+
+```sh
+python src/check_balance_witnesses.py
+python src/column_skew_family.py 32
+python src/column_rank_profile.py 16
+tectonic papers/balance-threshold.tex
+```
+
+四个证书的输出在 [data/balance_witness_check.txt](data/balance_witness_check.txt)。构造已测试阶数 4、8、16、32、64、128。32 阶给出 λ=15 的 62×63 表。第三条命令用精确分数运算核对两类 30×31 平衡表：秩都为 29，前者删去任意列秩均不变，后者有且仅有一列删去后秩下降。Lean 4.8.0 的命令和具体核验范围见 [proofs/README.md](proofs/README.md)。Tectonic 0.17.0 生成英文 PDF，第一次运行可能需要联网取得 TeX 排版文件。
+
+低阶矩阵的发现过程和种子见[两列切分笔记](research/column-structure.md)。三阶问题另有[重复列与对称性实验](research/paired-and-symmetry.md)和[局部搜索](research/constructive-search.md)，其中每项结果都以所搜索的范围为限。
+
 ## 扩展公开的 18 行 20 列表
 
 原数据由 Christopher Smolen 的 ca-tools 项目提供，基于 Chateauneuf–Kreher 构造，检验的两个文件为 18×20、19×22。表数据按 CC BY 4.0 使用，来源、方法及原作者列于[原始记录](https://github.com/chrispbsmolen/ca-tools/tree/4f4425188feed0ca6ebdcfc53aa802a1a5859f99/table/arrays)与[数据授权](https://github.com/chrispbsmolen/ca-tools/blob/main/LICENSE-DATA)。

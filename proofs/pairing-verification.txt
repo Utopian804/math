@@ -1,0 +1,9 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+'PairedBlocks.four_mixed_cells' depends on axioms: [Classical.choice, propext, Quot.sound]
+'PairedBlocks.balanced_dot_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedBlocks.same_large_forces_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedBlocks.odd_index_pair' depends on axioms: [Classical.choice, propext, Quot.sound]
+'PairedBlocks.even_index_pair' depends on axioms: [Classical.choice, propext, Quot.sound]
+'PairedBlocks.mixed_maxdot_to_cover' depends on axioms: [Classical.choice, propext, Quot.sound]
+exit_code=0
+source_sha256=f6fe28d58d7ef0158df162b1616a7a2227b49969567b39a08369961d1926e73f

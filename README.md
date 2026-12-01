@@ -2,13 +2,13 @@
 
 AI-assisted mathematical research, proofs, and reproducible experiments.
 
-这是一个私人数学研究项目。首个问题是，21 个二元开关至少要测试多少次，才能使任意三个开关的八种设置都在测试中出现。用数学符号写作 CAN(3,21,2)。研究从核对 18 至 19 次的已知范围开始。
+这份私稿研究如何安排一组二元开关，使任意两个开关的四种设置都至少测试 λ 次。若一共有 N=4λ+2 轮，且至少一个开关开与关的次数不同，我们证明开关数至多为 N+1，并在无穷多个 λ 上确定了精确值。论文还说明哪些参数容许一种成对的最优安排，并证明在 254 轮的例子中至少有 10 的 108 次方种本质不同的最优安排。起初考察的三开关问题 CAN(3,21,2) 仍在 18 和 19 之间。
 
 ## 阅读与复现
 
-先读 [RESEARCH.md](RESEARCH.md) 了解文献和当下研究的问题。核实某一结论时，按 [PROOF.md](PROOF.md) 中的假设和证明检查，再按 [EXPERIMENTS.md](EXPERIMENTS.md) 的命令重跑对应程序。[NEXT_STEPS.md](NEXT_STEPS.md) 记录可接续的具体任务。正在研究的问题、局部搜索结果及已知定理都有明确标记。
+先看[中文研究说明](papers/中文研究说明.md)、[英文论文 PDF](papers/balance-threshold.pdf)或 [LaTeX 源稿](papers/balance-threshold.tex)。[内部审查](research/higher-index-review.md)记录了对证明与原创性的核查。[研究背景](RESEARCH.md)、[证明索引](PROOF.md)、[复现方法](EXPERIMENTS.md)和[后续问题](NEXT_STEPS.md)供继续研究时使用。
 
-程序放在 `src/`，输入和证书放在 `data/`，研究过程放在 `research/`，文献索引放在 `references/`。超过主证明笔记篇幅的证明放在 `proofs/`。取得经过核查的实质原创结果后，英文 LaTeX 稿和 PDF 放在 `papers/`。
+在项目根目录运行 `python src/check_balance_witnesses.py` 可独立检查四个小例子的所有开关对。运行 `python src/column_skew_family.py 32` 可从公式生成并检查 62 轮、63 个开关的例子。两条命令只需 Python 3.10 或更新版本。部分推导还可以用 [Lean 4](proofs/README.md) 重跑。
 
 [AI 参与说明](AI_DISCLOSURE.md) 记录各项工作的实际贡献。[资源记录](RESOURCE_USAGE.md) 记录用到的服务、费用和无法取得的计量数据。公开、投稿及许可证由项目所有者决定。
 

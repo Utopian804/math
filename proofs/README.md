@@ -6,6 +6,7 @@
 cd proofs
 lean --version
 lean HighIndex.lean
+lean Pairing.lean
 ```
 
 The [toolchain file](lean-toolchain) pins Lean 4.8.0. The [verification record](lean-verification.txt) records the actual run, the hash of the UTF-8 source with LF newlines, and the hash of the Windows release archive used in that run. A successful invocation exits with code zero. It prints the axiom dependencies of the principal lemmas. These involve standard Lean axioms only. The file introduces no additional axioms or unproved declarations. [Lean 4.8.0 release](https://github.com/leanprover/lean4/releases/tag/v4.8.0)
@@ -22,3 +23,5 @@ The [toolchain file](lean-toolchain) pins Lean 4.8.0. The [verification record](
 The paper supplies the remaining links. It identifies each list with the entries of the actual sign matrix, counts ordered column pairs in the two weight classes, and applies finite-dimensional linear algebra to turn independence of the even columns plus the constant column into p+1 ≤ N. The Lean file has separate proofs of the finite-sum identities and the arithmetic consequences, but does not yet connect them in a theorem quantified directly over every binary array. The reduction for k>N+2 by column restriction and the full skew Hadamard construction are also outside the scope of this file. The check does not establish priority or decide CAN(3,21,2).
 
 The argument and the Lean source were examined within the Codex research session. External mathematical peer review remains separate.
+
+[Pairing.lean](Pairing.lean) checks the arithmetic of the paired-block classification. A balanced column splits each block of an unbalanced column equally. A balanced pair has dot product congruent to its block length modulo four. Members of a group coinciding on the larger block have opposite signs at every position of the smaller block. The two cross-pair dot products force orthogonality on the larger block at odd index, and on the smaller block at even index. The file also checks that the prescribed mixed margins and the inner-product bound imply coverage. Its actual Lean output is in [pairing-verification.txt](pairing-verification.txt). The rank bound on the number of orthogonal columns and the assembly of the resulting Hadamard matrix remain in the written proof.

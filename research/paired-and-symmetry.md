@@ -30,11 +30,13 @@ src/sevenfold.c 枚举首个固定行上为 0 的所有长度 18 的字，取每
 
 **p=5。** 一个长行循环不能提供任意同一列轨道的三列所需的六种混合模式。两个长行循环时，固定列压缩到十行，最多五列（若有六列，固定一列的两个取值各至少需要六行）。三个长行循环时，固定列最多两列。在两种情况下，21 列都由四个五循环及一个固定列组成。固定列类型由其全为 1 的循环数 j 和固定行中 1 的数目 h 决定，模取反仅四种可能，见 data/fivefold_result.txt。对每类固定列，先生成虽只有一个轨道却已满足内部三元组及与固定列三元组的候选，再检查两、三、四个轨道。没有四个轨道可以加入。
 
-按这些枚举，任何假设解的自同构群阶的素因子只可能是 2、3（应用 Cauchy 定理）；由 Burnside 的双素数定理，该群可解。这是对**所有**假设解的群结构限制，但不能排除群为平凡群的解。当前证据为书面归约及一次 C 实现，查重与独立重放仍在进行。
+按这些枚举，任何假设解的自同构群阶的素因子只可能是 2、3（应用 Cauchy 定理）；由 Burnside 的双素数定理，该群可解。群为平凡群的候选仍需其他方法处理。另用 Python 编写了按轨道兼容关系计数的实现，重跑 5 阶和 7 阶的排除，输出见 `data/prime_orbit_check.json`。在存在 7 阶对称的 18 行三阶表中另有 15 列的显式见证，16 列的剩余分支经枚举未通过。该组研究未列作主论文的定理。
 
 ```sh
 cc -std=c11 -O3 src/sevenfold.c -o sevenfold
 ./sevenfold data/sevenfold_witness.txt
 cc -std=c11 -O3 src/fivefold.c -o fivefold
 ./fivefold data/fivefold_witness.txt
+python src/verify_prime_orbits.py data/prime_orbit_check.json
+python src/order7_boundary.py data/order7_width15.txt
 ```

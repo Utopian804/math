@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A sharp balance threshold for binary covering arrays\\
+with two excess rows}
+\author{}
+\date{Private research draft \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(N=4\lambda+2\), where \(\lambda\) is a positive integer. Suppose each
+pair of columns in an \(N\)-row binary array realizes each of its four
+patterns at least \(\lambda\) times. We prove that an unbalanced column
+forces the number of columns to be at most \(N+1\). If a skew Hadamard
+matrix of order \(v\ge4\) exists, the bound is attained for
+\(N=2v-2\), even with exactly one unbalanced column. Thus the bound is
+sharp for infinitely many indices. The proof compares the row and column
+Gram matrices and uses the two excess rows to determine the inner products
+involving an unbalanced column. The construction joins a known balanced
+design on \(v-2\) rows to orthogonal contrasts on \(v\) rows. We also
+characterize maximizers whose balanced columns occur in pairs on the
+larger block and show that this pairing is impossible at even index.
+Balancing the exceptional column also produces, at each skew order,
+two inequivalent balanced designs distinguished by column-deletion ranks.
+Permuting the matches between the blocks yields at least
+\(\exp((1-o(1))v\log v)\) inequivalent unbalanced extremizers along
+these orders, and the same lower bound for balanced designs with one
+rank-reducing column deletion.
+\end{abstract}
+
+\section{The extremal question}
+For two binary factors there are four possible joint settings. A binary
+covering array of strength two and index \(\lambda\) realizes each setting
+at least \(\lambda\) times for each pair of factors. With \(4\lambda\) rows
+all four counts must equal \(\lambda\). We ask how many columns can coexist
+with an unequal column margin when there are two more rows.
+
+For \(N=4\lambda+2\), write \(U_\lambda\) for the maximum number of columns
+in such an array having at least one unbalanced column. A column is balanced
+if it has \(N/2\) ones. For two or more columns, any unbalanced column has
+weight \(2\lambda\) or \(2\lambda+2\), as follows by summing two pair
+counts for each of its two levels.
+
+\begin{theorem}\label{main}
+For every integer \(\lambda\ge1\), \(U_\lambda\le4\lambda+3\).
+If a skew Hadamard matrix of order \(2\lambda+2\) exists, then
+\(U_\lambda=4\lambda+3\), with a maximizing array having exactly one
+unbalanced column. In particular equality holds for \(\lambda=2^s-1\),
+for every \(s\ge1\).
+\end{theorem}
+
+The prescribed column margins matter here. Cheng and Tang \cite{ct} and
+Morales, Bulutoglu and Arasu \cite{mba} study the largest width of balanced
+two-level designs subject to a bound on the pairwise inner products of
+the sign columns. Bulutoglu et al.\ \cite[\S5.2]{bcg} formulate the
+corresponding question with a prescribed weight profile and develop lower
+bounds on average squared inner products. Their Theorem~1, combined with
+the dimension restriction imposed by pairwise coverage, also yields the
+upper bound below. We give a direct parity proof and match the bound
+with a construction. Akhtar's work on high-index
+covering arrays explicitly connects the two design settings \cite{akhtar}.
+Our upper bound treats arbitrary numbers of unbalanced columns under the
+four individual cell constraints. The equality construction determines the
+extremum for one particular nonconstant weight profile as well.
+
+\section{Why a wide array must be balanced}
+Write a zero as \(+1\) and a one as \(-1\). Complement each unbalanced
+column, if necessary, to give it weight \(2\lambda\). These operations
+only permute the four counts of each affected pair. Denote the resulting
+sign matrix by \(X\), its width by \(k\), the number of unbalanced columns
+by \(p\), and the number of balanced columns by \(m=k-p\).
+
+\begin{lemma}\label{gram}
+The unbalanced columns have sum \(2\); any two of them have inner
+product \(2\). A balanced column is orthogonal to every unbalanced
+column. Two distinct balanced columns have inner product \(2\) or \(-2\).
+The \(p\) unbalanced columns together with \(\one\) are linearly independent.
+\end{lemma}
+\begin{proof}
+The intersection of two supports, at least one of size \(2\lambda\), has
+size exactly \(\lambda\): the intersection and the difference within
+that support each have size at least \(\lambda\). For two supports of
+size \(2\lambda+1\), the intersection is either \(\lambda\) or
+\(\lambda+1\). For binary supports \(A,B\), the corresponding inner
+product is \(N-2|A|-2|B|+4|A\cap B|\). This gives the stated values.
+The Gram matrix of the \(p+1\) columns including \(\one\) is
+\((N-2)I+2J\), where \(J\) has all entries one. Its quadratic form
+is positive on every nonzero vector.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+If a counterexample exists, retain an unbalanced column and discard
+columns until \(k=N+2\). Let \(R=XX^\top\). By Lemma~\ref{gram},
+\begin{equation}\label{colenergy}
+  \tr(R^2)=\tr\big((X^\top X)^2\big)
+    = kN^2+4\{k(k-1)-2pm\}.
+\end{equation}
+There are \(2pm\) ordered off-diagonal mixed pairs with inner product zero.
+All row inner products are even, since \(k\) is even. Every even integer
+\(z\) satisfies \(z^2\ge-2z\). The diagonal entries of \(R\) are \(k\),
+and the sum of all its entries is
+\(\|X^\top\one\|^2=4p\). Summing the inequality over the off-diagonal
+positions gives
+\[
+  \tr(R^2)\ \ge\ Nk^2+2Nk-8p.
+\]
+Substitute \eqref{colenergy} and \(k=N+2\). Cancellation gives
+\[
+ 2p(m-1)\le k=m+p .
+\]
+If \(m\ge4\) and \(p\ge1\), the difference between the left and right
+sides is \(p(2m-3)-m\ge m-3>0\). If \(m\le2\), the \(p+1=N+3-m\)
+independent vectors in Lemma~\ref{gram} already exceed dimension \(N\).
+If \(m=3\), they span the entire ambient space, yet every balanced column
+is nonzero and orthogonal to that span. This exhausts the possibilities.
+\end{proof}
+
+\section{A family attaining the bound}
+Signed block doubling has earlier uses in supersaturated design
+\cite{ts}. Here the blocks have unequal lengths, and the extra column
+distinguishing them realizes the prescribed imbalance.
+\begin{lemma}\label{ingredient}
+Given a skew Hadamard matrix of order \(v\ge4\), there are \(v-1\)
+balanced sign columns \(e_j\) of length \(v-2\) whose pairwise inner
+products have absolute value two.
+\end{lemma}
+\begin{proof}
+We use the skew Hadamard construction of Morales et al.\ \cite{mba}.
+Let \(H H^\top=vI\) and \(H+H^\top=2I\). Conjugate \(H\) by a diagonal
+sign matrix to make its first row all ones. Put \(q=v-1\). The block form
+\[
+ H=\begin{pmatrix}1&\one^\top\\-\one&I+Q\end{pmatrix}
+\]
+gives \(Q^\top=-Q\), \(Q\one=0\), and \(Q^\top Q=qI-J\).
+Fix a row \(r\) of \(Q\), put \(s_j=Q_{rj}\), and delete row \(r\).
+At every remaining diagonal position \(j\), replace the zero by \(s_j\).
+Column \(r\) has no remaining diagonal position. The resulting columns
+are sign vectors with sum zero: deletion removes \(s_j\) and the
+diagonal replacement restores it (with \(s_r=0\)).
+
+For \(j,\ell\ne r\), \(j\ne\ell\), the new inner product is
+\[
+ -1-s_js_\ell +(s_j-s_\ell)Q_{j\ell}.
+\]
+It equals \(-2\) when the signs agree and has absolute value two otherwise.
+The inner product with column \(r\) is \(-1+s_jQ_{jr}=-2\).
+\end{proof}
+
+\begin{proof}[Proof of attainment in Theorem~\ref{main}]
+Set \(v=2\lambda+2\). Use row sign changes to make the first column
+of a Hadamard matrix of order \(v\) all ones. Its other columns \(f_j\)
+are balanced and orthogonal. Take \(e_j\) from Lemma~\ref{ingredient}
+and stack the following columns:
+\[
+   \binom{e_j}{f_j},\quad \binom{-e_j}{f_j}\quad (1\le j\le v-1),
+   \qquad \binom{-\one_{v-2}}{\one_v}.
+\]
+The last column has weight \(v-2=2\lambda\); all other columns are
+balanced on each block separately. Two columns associated with one \(j\)
+have inner product \(v-(v-2)=2\). For distinct indices the second block
+contributes zero and the first contributes \(\pm2\).
+Two balanced columns with inner product \(\pm2\) have two joint counts
+equal to \(\lambda\) and two equal to \(\lambda+1\). Pairing any one with
+the last column yields the same multiset, using balance within each
+block. This gives \(2(v-1)+1=N+1\) columns.
+
+For the infinite family, if \(H\) is skew Hadamard then
+\[
+  \begin{pmatrix}H&H\\-H^\top&H^\top\end{pmatrix}
+\]
+is skew Hadamard of twice the order, by block multiplication.
+Iterate from \(H=(1)\) to obtain \(v=2^{s+1}\).
+\end{proof}
+
+\section{What full pairing forces}
+Consider a maximizing-width candidate with \(N+1\) columns, exactly one
+of which is unbalanced. Let \(A\) be its smaller level set, of size
+\(a=2\lambda\), and \(B\) its larger level set, of size \(b=a+2\).
+Every other column is balanced separately on \(A\) and on \(B\), by the
+four cell counts with the distinguished column. Group these \(N\) columns
+by their restrictions to \(B\), identifying a sign vector with its
+negative. Call a group a pair if it consists of two columns.
+
+\begin{theorem}\label{pairing}
+Every group has at most two members. At odd index, all groups can be
+pairs if and only if there exist both a Hadamard matrix of order \(b\)
+and \(b-1\) balanced sign columns of length \(a\) with absolute pairwise
+inner products two. Every fully paired array has the block form of the
+preceding construction, up to ordering and sign choices. At even index,
+at most \(a-1\) groups can be pairs; in particular full pairing is
+impossible.
+\end{theorem}
+\begin{proof}
+Orient columns in one group to agree on \(B\). The inner product of any
+two of them is at least \(b-a=2\) and has absolute value two, so their
+restrictions to \(A\) are negatives. This proves the size bound and gives
+the form \((e_i,f_i),(-e_i,f_i)\) for group \(i\) of size two.
+For two such groups, let \(u=\langle e_i,e_j\rangle\) and
+\(w=\langle f_i,f_j\rangle\). We have \((u+w)^2=(u-w)^2=4\), hence
+\(uw=0\) and \(u^2+w^2=4\). The inner product of balanced sign vectors
+of even length \(h\) is congruent to \(h\) modulo four, since their
+Hamming distance is even.
+
+At odd index, \(a\equiv2\pmod4\), so \(u=\pm2\) and \(w=0\).
+With full pairing there are \(N/2=b-1\) mutually orthogonal
+balanced columns \(f_i\) of length \(b\). Adjoining the all-ones column
+gives the required Hadamard matrix. The converse is the block construction
+already checked in the proof of Theorem~\ref{main}, which only uses these
+two ingredients. At even index, \(b\equiv2\pmod4\), so \(u=0\).
+The vectors \(e_i\) are mutually orthogonal in the \((a-1)\)-dimensional
+space orthogonal to \(\one_a\). This allows at most \(a-1\) pairs,
+whereas full pairing would require \(b-1=a+1\).
+\end{proof}
+
+\section{Two inequivalent balanced designs}
+\begin{corollary}
+Let a skew Hadamard matrix of order $v\ge4$ exist and put $N=2v-2$.
+There are two inequivalent balanced $N\times(N+1)$ sign matrices with
+all absolute pairwise column inner products equal to $2$. Both have
+rank $N-1$. In one, deleting any column preserves the rank. In the other,
+there is exactly one column whose deletion reduces the rank.
+\end{corollary}
+
+\begin{proof}
+We first record a property of the balanced block obtained from a
+normalized skew Hadamard matrix of arbitrary order $h\ge4$. Let
+$Q$ be its skew core with zero diagonal, so
+$Q\mathbf1=0$ and $Q^TQ=(h-1)I-J$. Fix the index $r$ used to form
+this block and put $L=h-2$. Delete row and column $r$ from $Q$ to
+form $A$, let $s=(Q_{rj})_{j\ne r}$ be a column vector, and put
+$D=\operatorname{diag}(s)$. The balanced block $E$ has column $-s$
+at $r$ and its remaining columns form $E'=A+D$. We have
+\[
+ \mathbf1^Ts=0,\qquad A\mathbf1=s,\qquad A^Ts=\mathbf1,\qquad
+ A^TA=(h-1)I-J-ss^T .
+\]
+If $(E')^Tz=0$, then $Az=Dz$, since $A^T=-A$. Taking squared norms
+gives $L\|z\|^2=(\mathbf1^Tz)^2+(s^Tz)^2$. The vectors
+$\mathbf1,s$ are orthogonal and both have squared norm $L$,
+so $z$ belongs to their span. As $(E')^T\mathbf1=0$ and
+$(E')^Ts=2\mathbf1$, its left kernel is exactly the line spanned by
+$\mathbf1$. Thus $E'$ and $E$ have rank $h-3$. Moreover,
+$E'\mathbf1=2s$, so $E'\mathbf1+2E_r=0$ is a dependence whose
+coefficients are all nonzero. Deleting any one column of $E$
+therefore preserves its rank.
+
+The skew doubling of a matrix of order $v$ has order $2v$.
+Apply the preceding argument with $h=2v$ to obtain the first design.
+For the second, use the paired columns $x_j^+=(e_j,f_j)$ and
+$x_j^-=(-e_j,f_j)$ from the two-block construction, where $E=(e_j)$
+is formed at order $v$ and the $v-1$ balanced columns of $F=(f_j)$
+are orthogonal. Their differences and sums span the direct sum of the
+column spaces of $E$ and $F$ in the two blocks, of dimension
+$(v-3)+(v-1)=N-2$. If $\sum_j c_j e_j=0$ is the dependence
+above, then $\sum_j c_j(x_j^+-x_j^-)=0$ uses every paired column
+with a nonzero coefficient.
+
+Take the block indicator equal to $-1$ on the first $v-2$ rows and
+$+1$ on the last $v$, and change a single entry of the latter block to
+$-1$. This balances the indicator and changes each of its inner products
+with the paired columns from $0$ to $\pm2$. Its sum on the first block
+is $-(v-2)\ne0$, whereas all paired columns sum to zero on both blocks.
+It increases the rank by one and hence is the only rank-reducing deletion.
+The number of such deletions is invariant under row and column permutations
+and sign changes. This proves inequivalence, including when $v=4$.
+\end{proof}
+
+\section{Counting inequivalent extremizers}
+Double-coset counting of glued designs has a precedent in Hadamard
+design theory \cite{merchant}. Here the unbalanced column identifies
+the two blocks intrinsically. This permits a lower bound from one
+fixed pair of ingredients.
+\begin{theorem}
+Suppose a skew Hadamard matrix of order $v\ge8$ exists. Put
+$N=2v-2$, $\lambda=(v-2)/2$, $L=v-1$, and
+$t=\lceil2\log_{3/2} L\rceil+1$. Under row permutations, column
+permutations and independent column sign changes, there are at least
+\[
+                       \frac{L!}{v^{2t}}
+\]
+inequivalent index-$\lambda$ arrays of width $N+1$ with exactly one
+unbalanced column. In particular, along these orders their number is
+at least $\exp((1-o(1))v\log v)$. The same asymptotic lower bound
+holds for balanced $N\times(N+1)$ arrays with all absolute pairwise
+column inner products equal to $2$ and exactly one column whose
+deletion reduces the rank.
+\end{theorem}
+
+\begin{proof}
+Fix the two blocks $E=(e_1,\ldots,e_L)$ and $F=(f_1,\ldots,f_L)$
+of the construction. For each bijection $\pi$ of $\{1,\ldots,L\}$,
+use the paired columns $(e_j,f_{\pi(j)})$, $(-e_j,f_{\pi(j)})$
+and the same block indicator. The verification of the four pattern
+counts is unchanged by $\pi$. In each block the $L$ column lines
+(vectors up to sign) are distinct, because their absolute inner
+products are $2<v-2$ for $E$ and zero for $F$.
+Any array equivalence must preserve the unique unbalanced column and
+its smaller level class, so it permutes rows within each block. The
+restriction to the long block identifies each pair by its common
+column line. The short block associates it with one line of $E$.
+Consequently, at most $|G_E|\,|G_F|$ bijections can yield equivalent
+arrays, where $G_E$ and $G_F$ are the permutation groups on the
+respective sets of lines induced by row permutations.
+
+For either block, sample $t$ row indices uniformly and independently,
+with replacement. For any two distinct column lines, fix signs for
+their representatives. The probability of agreement on a random row,
+and that of disagreement, are both at most $(1+2/(v-2))/2\le2/3$.
+Thus the probability that any two restrictions coincide up to sign
+is at most $2\binom{L}{2}(2/3)^t<1$. Fix a tuple that distinguishes
+all lines. A row permutation fixing this tuple pointwise induces the
+identity on the lines. The tuple has at most $v^t$ images, so each
+induced group has order at most $v^t$. This proves the stated bound.
+
+Balance the indicator by flipping one entry in its larger level
+class. The rank argument for the paired construction applies to every
+$\pi$. From a fixed balanced result there are at most $N(N+1)$ cells
+to flip back, hence at most that many input equivalence classes.
+This factor and $v^{2t}$ both have logarithm $o(v\log v)$, while
+$\log(L!)=(1-o(1))v\log v$.
+\end{proof}
+
+For a concrete scale, take \(v=128\), so \(t=25\).
+Since \(127! / 128^{50}>10^{108}\), there are more than \(10^{108}\)
+inequivalent extremizers on 254 rows and 255 columns at index 63,
+each with exactly one unbalanced column.
+
+\section{Consequences and scope}
+When exactly one column has absolute sum two and all others have sum zero,
+the covering condition is equivalent to having maximum absolute
+off-diagonal column inner product at most two. Indeed, a mixed inner
+product is divisible by four and therefore must be zero under this
+bound. For a pair of balanced columns it must be \(\pm2\) by parity.
+The two margins and the inner product determine each of the four counts.
+Consequently Theorem~\ref{main} gives exact answers for this weight
+profile in the unbalanced generalization discussed after Problem~1 of
+\cite[\S5.2]{bcg}.
+
+Write \(B(N,2)\) for the maximum balanced width with absolute inner
+products at most two, and \(K_\lambda(N)\) for the maximum covering width
+with unrestricted margins. Our upper bound implies
+\[
+B(N,2)\le K_\lambda(N)\le\max\{B(N,2),N+1\}.
+\]
+For example, the published value \(B(18,2)=19\) \cite{mba} gives
+\(K_4(18)=19\).
+
+Two small even indices are outside the skew Hadamard hypothesis:
+orders \(6\) and \(10\) cannot be Hadamard orders. In each case
+the unbalanced upper bound is nevertheless attained. Here are explicit
+column supports in hexadecimal, with the least significant bit
+corresponding to the first row and omitted high bits equal to zero:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\(\lambda\) & Column masks, in order\\
+\midrule
+2 & \texttt{f 73 349 2a9 d9 2c5 165 195 235 1a3 313}\\
+4 & \texttt{ff 5b99 2332d 19687 2e117 34c2d 1a9a9}\\
+  & \texttt{14b47 315d1 12733 29a33 28d4b 3c2e1}\\
+  & \texttt{7ca3 e659 22ec5 1b855 3704b d565}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row of examples the first column has weight \(2\lambda\) and
+all others have weight \(2\lambda+1\). At index two, the 220 individual
+cell counts consist of 110 twos and 110 threes. At index four, the
+684 counts consist of 342 fours and 342 fives. For example, for support
+masks \(a,b\), their weights and the popcount of the bitwise intersection
+give the four counts. Together with Theorem~\ref{main} these certificates
+give \(U_2=11\) and \(U_4=19\).
+
+These results apply to pairs of factors. The
+minimum run count for 21 factors at strength three and index one is a
+separate question, left open here. Other unresolved points include the
+attainment of \(U_\lambda=N+1\) at the remaining indices and
+the classification of the extremizers.
+
+\paragraph{Verification and AI disclosure.}
+Both parts of the main theorem are proved above. The program
+\path{src/column_skew_family.py} generates and checks examples from the
+infinite family. The independent script \path{src/check_balance_witnesses.py}
+counts the four cells of every column pair in the small certificates.
+The files \path{proofs/HighIndex.lean} and \path{proofs/Pairing.lean}
+check finite-sum and integer arguments in Lean~4. The rank calculation
+can be reproduced for small orders with \path{src/column_rank_profile.py}.
+The full proofs, including the construction, are given in the text.
+The project owner set the
+research criteria and resource limits. Codex and collaborating Codex
+agents developed the arguments, wrote the programs and prepared this
+draft. No human author or institutional affiliation has been assigned.
+
+\begin{thebibliography}{9}
+\bibitem{ct} C.-S. Cheng and B. Tang,
+\href{https://academic.oup.com/biomet/article-abstract/88/4/1169/226085}{Upper bounds on the number of columns in supersaturated designs},
+\emph{Biometrika} \textbf{88} (2001), 1169--1174.
+\bibitem{mba} L. B. Morales, D. A. Bulutoglu and K. T. Arasu,
+\href{https://doi.org/10.1002/jcd.21658}{The maximum number of columns in supersaturated designs with \(s_{\max}=2\)},
+\emph{Journal of Combinatorial Designs} \textbf{27} (2019), 448--472.
+\bibitem{ts} J. S. Tyssedal and O. Samset,
+\href{https://doi.org/10.1016/j.jspi.2009.10.004}{Supersaturated designs of projectivity \(P=3\) or near \(P=3\)},
+\emph{Journal of Statistical Planning and Inference} \textbf{140} (2010),
+1021--1029.
+\bibitem{bcg} D. A. Bulutoglu, K. Chatterjee, S. D. Georgiou, C. Koukouvinos,
+K. J. Ryan and S. Stylianou,
+\href{https://www.ssca.org.in/media/1_19_1_2021_SA_Bulutoglu_D_Unbalanced_Revised_7sbIFrv.pdf}{Unbalanced two-symbol \(E(s^2)\)-optimal designs},
+\emph{Statistics and Applications} \textbf{19} (2021), no.~1, 11--28.
+\bibitem{akhtar} Y. Akhtar,
+\href{https://canadam.org/archives/2019/program/abs/cap/}{Constructing high index covering arrays and their application to design of experiments},
+CanaDAM 2019, conference abstract.
+\bibitem{merchant} E. Merchant,
+\href{https://doi.org/10.1007/s10801-006-0012-9}{Structure and automorphism groups of Hadamard designs},
+\emph{Journal of Algebraic Combinatorics} \textbf{24} (2006), 137--155.
+\end{thebibliography}
+\end{document}
