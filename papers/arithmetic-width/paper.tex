@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\f}[1]{\langle #1\rangle}
+\newcommand{\val}{\operatorname{ord}}
+\title{An arithmetic obstruction to maximal two-level supersaturated designs}
+\author{\normalsize\texttt{Utopian804/math} research project}
+\date{Preprint \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(n\equiv2\pmod4\), let \(B(n,2)\) be the largest size of a family
+of balanced sign columns of length \(n\) with pairwise inner products
+of absolute value two. Cheng and Tang proved \(B(n,2)\le n+2\) for
+\(n>6\). We prove \(B(26,2)=27\) and \(B(34,2)=35\), answering the
+first two cases left open by Morales, Bulutoglu and Arasu. Put \(n=4q-2\).
+If \(q\equiv0,3\pmod4\) and \(B(n,2)=n+2\), then \(q-1\) must be
+a sum of two integer squares. If \(q\equiv1\pmod4\) and the 3-adic
+valuation of \(q+1\) is odd, the same width is impossible. These
+criteria apply on a set of parameters \(q\) of natural density \(9/16\).
+Additional local restrictions and known lower bounds give exact
+values at 31 run sizes up to 270 left open in the 2019 paper. The proof
+uses the row Gram matrix to produce
+a rational ternary quadratic space. Its coordinate projections have
+integral scaled norms, which constrain the local quadratic form.
+In particular \(B(2^m-2,2)=2^m-1\) for every \(m\ge4\).
+\end{abstract}
+
+\section{The extremal problem}
+A two-level design is represented by a matrix with entries \(1,-1\).
+Each factor is balanced when its two levels occur equally often.
+For \(n\equiv2\pmod4\), balanced sign columns have pairwise inner
+products congruent to two modulo four. The minimum possible absolute
+inner product is therefore two. We ask for the maximum width \(B(n,2)\)
+of a design whose columns all have this balance and whose distinct
+columns all attain this minimum.
+
+Cheng and Tang \cite{ct} proved the upper bound \(n+2\) for \(n>6\).
+It is attained at \(n=10\). Morales, Bulutoglu and Arasu
+\cite[Conjecture~2]{mba} conjectured \(B(n,2)=n+1\) for all admissible
+\(n>10\). They proved it at \(n=14,18,22,30\), leaving \(26\) and
+the admissible \(n\ge34\) as open problems. Their methods combined
+row-Gram identities, intersection counts and clique searches with
+isomorph rejection. Domagni and Neubauer \cite{dn} subsequently studied
+the row Gram matrices of designs minimizing the mean squared column
+inner product and treated realizability in detail for ten runs.
+
+\begin{theorem}\label{main}
+Let \(q\ge4\) and \(n=4q-2\). In either of the following cases
+\(B(n,2)\le n+1\).
+\begin{enumerate}
+ \item \(q\equiv0,3\pmod4\) and \(q-1\) is not a sum of two integer squares.
+ \item \(q\equiv1\pmod4\) and \(\val_3(q+1)\) is odd.
+\end{enumerate}
+In particular \(B(26,2)=27\).
+\end{theorem}
+A sum of two squares here allows a zero summand. The first condition
+always holds when \(4\mid q\) or \(q\equiv7\pmod8\): in the first
+case \(q-1\equiv3\pmod4\), and in the second
+\((q-1)/2\equiv3\pmod4\). The two-square theorem gives the equivalent
+valuation criterion used below.
+
+At 26 runs, Section~\ref{direct} derives a ternary form which would
+have to represent \(11\) or \(14\) if 28 columns existed. Reduction
+modulo three rules out both values. At 34 runs, a sum-of-three-squares
+restriction forces a pattern of columns incompatible with the squared
+entries of an orthogonal projection (Theorem~\ref{at34}).
+Arithmetic tests on quadratic
+forms have a long history in design theory \cite{gnilke,haemers}.
+Here the additional constraint is that every coordinate projection
+has the integral scaled norm in Lemma~\ref{projection}.
+
+\section{The three-dimensional orthogonal complement}
+Suppose there is an \(n\times4q\) matrix \(D\) of the prescribed kind.
+We use equation (9) of \cite{mba}. It gives \(2q-2\) rows \(H\) with
+\(HH^\top=4qI\), and the other \(2q\) rows come in \(q\) pairs
+\((t_i,t'_i)\). Each row of \(H\) has inner product \(-2\) with
+every paired row. Paired rows have inner product \(-4\) within a pair
+and zero between pairs. These are necessary conditions on every putative
+design of the stated width. The deductions below do not assume the
+intersection-pattern classification in \cite{mba}.
+
+For completeness, this row structure follows by a short count. Write
+\(m=4q\), \(R=DD^\top\). Its row sums vanish and its diagonal is \(m\).
+Comparing \(\operatorname{tr}(R^2)\) with
+\(\operatorname{tr}((D^\top D)^2)=mn^2+4m(m-1)\) gives
+\(\sum_{i\ne j}R_{ij}^2=2m^2\). For an even integer \(x\), the
+quantity \(x(x+2)/8\) is a nonnegative integer, zero precisely at
+\(x=0,-2\). Summing this quantity over the off-diagonal entries of \(R\)
+gives \((2m^2-2nm)/8=2q\). At least \(2q-2\) rows contribute zero;
+each such row has \(2q\) entries \(-2\). By column sign changes make
+one such row of \(D\) all positive. Relative to it \(2q-2\) rows have
+an even number of negative entries (including the chosen row) and
+\(2q\) have an odd number. Inner products within a parity class are
+zero modulo four and those between classes are two modulo four.
+A zero-contribution row cannot belong to the odd class, since that
+class has only \(2q-2\) possible partners of opposite parity. Thus the
+even class is exactly \(H\). Every odd row contributes exactly one.
+Since the entries between the classes are already \(-2\), this
+requires one entry \(-4\) within the odd class. Symmetry pairs the
+rows as claimed.
+
+Put \(a=2(q-1)\), \(b=2(q+1)\), and \(s=qb\). Write \(Y,Z\) for the
+matrices with rows \((t_i+t'_i)/2,\ (t_i-t'_i)/2\), respectively.
+Their entries lie in \(\{0,1,-1\}\), and exactly one of the two entries
+at each position is nonzero. The row Gram gives
+\[
+ YY^\top=aI,\quad ZZ^\top=bI,\quad YZ^\top=0,\quad
+ HY^\top=-2J,\quad HZ^\top=0 .
+\]
+For column \(j\) put \(r_j=\sum_iY_{ij}\). Its sum on \(H\) is
+\(-2r_j\) by balance, and \(\sum_jr_j^2=qa\). Denote the \(Y,Z\)
+parts of the column by \(y_j,z_j\).
+
+\begin{lemma}\label{projection}
+The orthogonal complement \(C\) to the rational row space of \(D\) in
+\(\Q^{4q}\) has dimension three. Let \(P\) be its orthogonal projection
+under the ordinary dot product and \(V=(C,s\,{\cdot})\) the space with
+its form multiplied by \(s\). For the coordinate vectors \(e_j\),
+\[
+       \|y_j\|^2=r_j^2,\qquad
+       \|Pe_j\|_V^2=2q+1-r_j^2 .
+\]
+\end{lemma}
+\begin{proof}
+The \(j\)-th diagonal entry of \((D^\top D)^2\) is
+\(n^2+4(4q-1)=16q^2\). Computing the same entry as \(d_j^\top
+(DD^\top)d_j\), the diagonal contributes \(4qn\), the \(H\)-to-paired
+entries contribute \(16r_j^2\), and the pair entries contribute
+\(-8\sum_i(t_i)_j(t'_i)_j=-8(2\|y_j\|^2-q)\). This proves the first
+identity.
+
+The row space is the orthogonal sum of the rows of \(H\), the rows of
+\(Z\) and the vectors \(\sum_i u_iY_i\) with \(\sum_i u_i=0\).
+Indeed, the remaining vector \(\sum_iY_i\) is minus half the sum
+of the \(H\)-rows. The three dimensions are \(2q-2,q,q-1\).
+The squared length of the projection of \(e_j\) onto this row space is
+\[
+ \frac{2q-2}{4q}+\frac{q-r_j^2}{b}
+       +\frac{r_j^2-r_j^2/q}{a}.
+\]
+Subtracting from one and multiplying by \(s\) yields the formula.
+\end{proof}
+
+For a diagonal quadratic form \(L=\f{\beta_1,\ldots,\beta_d}\), the
+squared length of a vector with coordinates \(x_i\) is
+\(\sum_i\beta_ix_i^2\). We use \(\perp\) for orthogonal sum and \(kL\)
+for \(k\) orthogonal copies. With the standard form on \(\Q^q\), the
+orthogonal complement of the zero-sum subspace is the line spanned by
+\(\one_q\), of squared length \(q\). The decomposition in the proof of
+Lemma~\ref{projection} therefore gives the following identity of
+rational quadratic spaces, where \(C\) has the original dot product:
+\begin{equation}\label{witt}
+ C\perp (2q-2)\f{4q}\perp q\f b\perp q\f a
+       \ \simeq\ 4q\f1\perp\f{aq}.
+\end{equation}
+
+\section{Local obstructions}
+We use only elementary properties of quadratic forms over \(\Q_p\)
+for odd primes \(p\). A unit whose residue is a nonzero square is a
+square by Hensel lifting. For \(p\equiv3\pmod4\),
+\(\val_p(x^2+y^2)=2\min\{\val_p x,\val_p y\}\) unless \(x=y=0\).
+We use Witt cancellation for nonsingular quadratic forms. In Witt
+class calculations a split plane \(\f{u,-u}\) may be discarded;
+equal Witt class and equal dimension give isometric spaces
+\cite[Ch.~IV]{serre}.
+Every four-dimensional form \(4\f u\) is split over \(\Q_p\).
+Indeed the sets of squares and of minus one minus squares in
+\(\mathbb F_p\) have size \((p+1)/2\), so \(x^2+y^2=-1\) has a
+solution, which lifts to \(\Z_p\) at a nonzero coordinate. Thus \(4\f1\)
+contains a split plane, and its residual binary space has determinant
+\(-1\) up to squares and is split. Multiplication by \(u\) preserves
+split planes.
+
+\begin{lemma}\label{frame}
+Suppose \(p\equiv3\pmod4\), and \(V\) over \(\Q_p\) has a diagonalization
+\(\f{1,1,pu}\) or \(\f{1,pu,pu}\), where \(u\in\Z_p^\times\).
+If \(s\) is a \(p\)-adic unit, such a \(D\) cannot exist.
+\end{lemma}
+\begin{proof}
+In either diagonal form the contributions from the unit-coordinate
+group and the \(p\)-coordinate group have even and odd valuations,
+respectively. The sum-of-two-squares valuation above excludes
+cancellation within either group. An integral squared norm therefore
+forces all coordinates to lie in \(\Z_p\). Write the coordinates of
+the vectors \(Pe_j\) as the columns of \(A\). By Lemma~\ref{projection}
+they all have integral squared norm. With \(\Delta\) the diagonal
+coefficient matrix, \(A^\top\Delta A=sP\) because \(P^\top=P=P^2\).
+The projected coordinate vectors form a tight frame, the familiar
+projection-of-an-orthonormal-basis construction \cite{frame}. They
+span \(V\), so \(A\) has full row rank. Squaring the
+identity and cancelling \(A^\top,A\) gives
+\[
+                     AA^\top=s\Delta^{-1}.
+\]
+The left side is integral, whereas the diagonal entry corresponding
+to \(pu\) on the right has valuation \(-1\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If \(q-1\) is not a sum of two squares, some prime \(p\equiv3\pmod4\)
+has odd valuation in \(q-1\). Then \(q,4q,b,s\) are squares in \(\Q_p\)
+since their residues are \(1,4,4,4\). The identity \eqref{witt} and
+cancellation give
+\[
+                V\perp(q-1)\f a\simeq(q+2)\f1 .
+\]
+In the Witt group every scalar class has order dividing four. If
+\(q\equiv0\pmod4\), this yields \(V\simeq\f{1,1,a}\). If
+\(q\equiv3\pmod4\), it gives \(V\simeq\f{1,-a,-a}\).
+The coefficient \(a\) has odd valuation; dividing it by an even power
+of \(p\) puts the form in Lemma~\ref{frame}.
+
+For the second case consider any \(p\equiv3\pmod4\) of odd valuation
+in \(q+1\), with \(q\equiv1\pmod4\). Over \(\Q_p\), \(q\) and \(a\) are
+in the square class of \(-1\), \(aq\) is a square, and \(s\) is in the
+class of \(-b\). Multiply \eqref{witt} by \(s\) and use these classes:
+\[
+ V\perp(3q-2)\f b\perp q\f{-1}\simeq(4q+1)\f{-b}.
+\]
+Since \(q\equiv1\pmod4\), the resulting ternary form is
+\(\f{1,-b,-b}\). After removing a square factor from \(b\), its
+coefficients are \(1,pu,pu\) with \(u\) a unit. Each
+\(2q+1-r_j^2\equiv-1-r_j^2\pmod p\) is a unit because \(-1\) is a
+nonsquare. The valuation argument of Lemma~\ref{frame} makes all three
+coordinates integral, so the norm reduces to the square of the first:
+\begin{equation}\label{primefilter}
+     -1-r_j^2\ \text{is a nonzero square modulo }p
+     \quad(1\le j\le4q).
+\end{equation}
+For \(p=3\) this implies that all \(r_j\) are nonzero modulo three. But
+\[
+  \sum_jr_j^2\equiv4q\equiv2\pmod3,\qquad
+  qa=2q(q-1)\equiv1\pmod3 .
+\]
+This contradicts their equality.
+
+Finally \(q=7\) is covered by the first case. The Paley skew Hadamard
+matrix of order \(27+1\) exists since \(27=3^3\). Theorem~5 of
+\cite{mba} applied at order 28 supplies a balanced \(26\times27\)
+design, completing the proof.
+\end{proof}
+
+\section{The first two open run sizes}\label{direct}
+\subsection{A rational obstruction at 26 runs}
+The first open case also has a direct modular proof once the rational
+form of the complement is identified. If \(q\equiv3\pmod4\), then
+\[
+    C\simeq\f{a,b,aq},\qquad
+    V\simeq\f{q,q^2-1,q(q^2-1)}\quad\text{over }\Q .
+\]
+Indeed, every positive rational is a sum of four rational squares,
+and Euler's four-square identity gives \(4\f u\simeq4\f1\) for such
+\(u\). Group equal coefficients four at a time in \eqref{witt}.
+After cancellation there remain \(C\perp3\f a\perp3\f b\) on the
+left and \(8\f1\perp\f{aq}\) on the right. Replace \(8\f1\) by
+\(4\f a\perp4\f b\) and cancel. Scaling by \(s\) gives the second form.
+
+At \(q=7\) this is \(\f{7,3,21}\). Since \(\|y_j\|^2=r_j^2\le7\),
+we have \(|r_j|\in\{0,1,2\}\). If \(r_j\ne0\), its projected norm
+\(15-r_j^2\) is 14 or 11. Neither is represented over \(\Q\).
+In fact, a primitive integer solution of
+\[
+       7x^2+3y^2+21z^2=k d^2,\qquad k\in\{11,14\},\quad d\ne0,
+\]
+would have \(x^2\equiv2d^2\pmod3\), forcing \(3\mid x,d\).
+Divide by three and reduce again to obtain \(y^2+z^2\equiv0\pmod3\),
+so \(3\mid y,z\) as well. Thus every \(r_j=0\), contradicting
+\(\sum_jr_j^2=84\). No classification or enumeration of the candidate
+26-row arrays enters this proof.
+
+\subsection{Column supports at 34 runs}
+If \(q\) is an odd square, then \(V\simeq3\f1\) over \(\Q\).
+Indeed \(4q\) is a square, \(aq\) is in the class of \(a\), and \(q-1\)
+is divisible by four. Using \(4\f a\simeq4\f1\) in \eqref{witt} gives
+\[
+ C\perp q\f b \simeq(q+3)\f1\simeq(q+3)\f b .
+\]
+Thus \(C\simeq3\f b\), and multiplying by \(s=qb\) proves the claim.
+It follows that \(r_j\not\equiv2\pmod4\) for every column. In fact
+\(q\equiv1\pmod8\), so the contrary would make the projected norm
+\(2q+1-r_j^2\) congruent to 7 modulo 8. Such an integer cannot be a
+sum of three rational squares: in a representation with primitive
+integer numerators and common denominator \(d\), an even \(d\) forces
+all numerators even by reduction modulo four. For odd \(d\), the
+three square residues modulo eight cannot sum to seven.
+
+\begin{lemma}\label{zeros}
+If \(r_j^2=q\) for one column, at most \(2q-1\) columns have \(r_k=0\).
+\end{lemma}
+\begin{proof}
+Write \(K=sP\). Fix such a \(j\) and a column \(k\) with \(r_k=0\).
+Lemma~\ref{projection} gives \(z_j=0\) and \(y_k=0\). The contribution
+of the paired rows to \(d_j^\top d_k\) is zero, leaving
+\(H_{\cdot j}^\top H_{\cdot k}=\pm2\). In the orthogonal decomposition
+of Lemma~\ref{projection} the \(Z\)-projection of \(e_j\) and the
+zero-sum \(Y\)-projection of \(e_k\) vanish. Hence
+\[
+ K_{jk}=-\frac{s}{4q}\,H_{\cdot j}^\top H_{\cdot k}=\pm(q+1),
+ \qquad K_{jj}=q+1 .
+\]
+If there are \(w\) such \(k\), then
+\((w+1)(q+1)^2\le\sum_k K_{jk}^2=sK_{jj}=2q(q+1)^2\).
+\end{proof}
+
+\begin{theorem}\label{at34}
+\(B(34,2)=35\).
+\end{theorem}
+\begin{proof}
+Take \(q=9\) and suppose there are 36 columns. Since \(r_j^2\le9\),
+the odd-square observation leaves only \(r_j^2=0,1,9\). Denote the
+numbers of these columns by \(w,o,f\), respectively. Their sum is 36
+and \(o+9f=qa=144\), giving \(14\le f\le16\).
+In \(Y\), a column of squared norm 1 has just one nonzero entry,
+whereas a column of squared norm 9 has no zeros. Consequently all
+off-diagonal contributions to \(YY^\top\) come from the latter \(f\)
+columns. Their nine sign rows are mutually orthogonal. Three
+orthogonal sign rows have length divisible by four: make the first
+row positive by column sign changes, and the four pairs of signs in
+the next two rows each occur \(f/4\) times. Thus \(f=16\) and \(w=20\).
+Lemma~\ref{zeros} gives \(w\le17\), a contradiction.
+For the lower bound apply \cite[Theorem~5]{mba} to a skew Hadamard
+matrix of order 36 \cite{gs}.
+\end{proof}
+
+\section{Size of the excluded set}
+The set of sums of two squares has density zero by Landau's theorem
+\cite{landau}. Thus the first obstruction alone excludes a set of
+parameters \(q\) of natural density \(1/2\). Independently of the
+residue modulo four, a positive integer has odd 3-adic valuation
+with density \(\sum_{j\ge0}2/3^{2j+2}=1/4\). The second obstruction
+therefore adds density \(1/16\), in a disjoint residue class modulo
+four. Their union has natural density \(9/16\), so the set of all
+parameters at which \(4q\) columns are impossible has lower natural
+density at least \(9/16\). Attaining \(n+1\) requires a construction.
+
+\begin{corollary}\label{exact}
+For every \(m\ge4\), \(B(2^m-2,2)=2^m-1\).
+For every positive \(e\equiv3\pmod4\), \(B(3^e-1,2)=3^e\).
+\end{corollary}
+\begin{proof}
+For the first family \(q=2^{m-2}\) is divisible by four. A skew
+Hadamard matrix of order \(2^m\) follows by repeatedly replacing a
+skew Hadamard \(H\) by
+\(\left(\begin{smallmatrix}H&H\\-H^\top&H^\top\end{smallmatrix}\right)\),
+starting with \((1)\). For the second, \(q=(3^e+1)/4\equiv3\pmod4\)
+and \(q-1=3(3^{e-1}-1)/4\) has 3-adic valuation one. Paley's
+construction \cite{paley} supplies a skew Hadamard matrix of order \(3^e+1\).
+In both cases the lower bound follows from \cite[Theorem~5]{mba}.
+\end{proof}
+
+The more general restriction \eqref{primefilter} gives further exact
+values. The following table lists the admissible \(|r_j|\) after
+filtering \(0\le |r_j|\le\sqrt q\). Each listed prime divides \(q+1\)
+to the first power.
+\[
+\begin{array}{r|r|l|r}
+q &p& |r_j| & n=4q-2\\ \hline
+13&7&2,3&50\\
+69&7&2,3,4,5&274\\
+133&67&1,2,7,10&530\\
+525&263&2,3,8,9,10,13,14,15,16&2098
+\end{array}
+\]
+For \(q=13\), all possible squares are \(4\bmod5\), whereas
+\(4q\cdot4\not\equiv qa\bmod5\). For \(q=133\), they are all
+\(1\bmod3\), whereas \(4q\not\equiv qa\bmod3\). For \(q=69,525\),
+the respective largest squares 25 and 256 are strictly below the
+required mean \(qa/(4q)=(q-1)/2\). This rules out \(4q\) columns in all
+four cases. The matching lower bounds are supplied by
+\cite[Theorem~5]{mba}: skew Hadamard matrices of orders 52, 276 and
+532 are known \cite{gs,dj276,dj532}, and order 2100 follows from
+Paley's construction since 2099 is prime and \(2099\equiv3\bmod4\).
+Thus \(B(n,2)=n+1\) in each row of the table.
+
+For every admissible \(n\le270\), \cite[Sec.~9]{mba} gives \(B(n,2)\ge n+1\).
+For \(4\le q\le68\) the two conditions of Theorem~\ref{main} hold at
+32 run sizes. Three of these (\(14,18,30\)) were settled in \cite{mba}.
+Including \(n=34,50\), we obtain the following 31 values left open in
+the 2019 paper, each with \(B(n,2)=n+1\):
+\[
+\begin{gathered}
+26,\ 34,\ 46,\ 50,\ 58,\ 62,\ 78,\ 90,\ 94,\ 110,\\
+114,\ 122,\ 126,\ 142,\ 154,\ 158,\ 162,\ 170,\ 174,\ 186,\\
+190,\ 206,\ 210,\ 218,\ 222,\ 238,\ 250,\ 254,\ 258,\ 266,\ 270.
+\end{gathered}
+\]
+For example, these arguments give no upper-bound improvement at \(n=38\)
+(\(q=10\)). The binary conjecture outside the cases proved here and
+previously known cases remains open.
+
+\paragraph{The real-line comparison.}
+In the companion parameter \(B'(n,2)\) of \cite{mba}, one allows any
+real unit vectors in dimension \(n-1\) with pairwise inner products of
+absolute value \(2/n\). The construction in \cite[Sec.~9]{mba} gives
+\(n+2\) lines. For \(n+3=(n-1)+4\) lines the bound of Bukh and Cox
+\cite[Theorem~2(a)]{bc} requires
+\[
+ \frac{2}{n}\ \ge\ \frac{1}{\alpha_4(n+3)-1},
+ \qquad \alpha_4=\frac{2+3\sqrt6}{20}.
+\]
+At \(n=14\), \(\alpha_4<8/17\), and \(\alpha_4<1/2\). Hence
+\(\alpha_4(n+3)<1+n/2\) at \(14\) and for every larger \(n\).
+It follows from these published results that \(B'(n,2)=n+2\) for
+all admissible \(n\ge14\).
+
+\paragraph{Reproducibility.}
+The files \texttt{design-26.txt} and \texttt{design-34.txt} are designs
+obtained by applying \cite[Theorem~5]{mba} to the Paley core over
+\(\mathbb F_3[X]/(X^3-X-1)\) and a Goethals--Seidel array of order
+36, respectively. The script \texttt{verify.py} reconstructs them,
+checks all 351 and 595 column pairs, and tests the finite congruences,
+support counts and run-size list. The upper bounds follow from the
+proofs in Sections 2--5.
+
+\paragraph{Provenance.}
+The row Gram structure and the skew-Hadamard construction used above
+are from \cite{mba}. The research direction and public preprint were
+requested by the owner of the Utopian804/math project. OpenAI Codex
+developed the proof and a separate Codex assistant checked the algebra
+and searched the literature. This is a preprint without external
+peer review.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{ct} C.-S. Cheng and B. Tang,
+\href{https://doi.org/10.1093/biomet/88.4.1169}{Upper bounds on the number of columns in supersaturated designs},
+\emph{Biometrika} \textbf{88} (2001), 1169--1174.
+\bibitem{dn} F. K. Domagni and M. Neubauer,
+\href{https://doi.org/10.36253/ijas-16754}{Non-uniqueness of \(E(s^2)\)-optimal
+supersaturated designs for \(N\equiv2\pmod4\) runs with application to the
+case \(N=10\) runs}, \emph{Ital. J. Appl. Stat.} \textbf{37} (2025), 317--352.
+\bibitem{mba} L. B. Morales, D. A. Bulutoglu and K. T. Arasu,
+\href{https://doi.org/10.1002/jcd.21658}{The maximum number of columns in supersaturated designs with \(s_{\max}=2\)},
+\emph{J. Combin. Des.} \textbf{27} (2019), 448--472.
+\bibitem{bc} B. Bukh and C. Cox,
+\href{https://doi.org/10.1007/s11856-020-2027-7}{Nearly orthogonal vectors and small antipodal spherical codes},
+\emph{Israel J. Math.} \textbf{238} (2020), 359--388.
+\bibitem{gnilke} O. W. Gnilke, P. \'O Cath\'ain, O. Olmez and G. Nu\~nez Ponasso,
+\href{https://doi.org/10.1016/j.laa.2023.11.002}{Invariants of quadratic forms and applications in design theory},
+\emph{Linear Algebra Appl.} \textbf{682} (2024), 1--27.
+\bibitem{haemers} W. H. Haemers,
+\href{https://doi.org/10.1007/s10801-005-6907-z}{Conditions for singular incidence matrices},
+\emph{J. Algebraic Combin.} \textbf{21} (2005), 179--183.
+\bibitem{frame} L. Fukshansky, D. Needell, J. Park and Y. Xin,
+\href{https://arxiv.org/abs/1902.02862}{Lattices from tight frames and vertex transitive graphs},
+\emph{Electron. J. Combin.} \textbf{26} (2019), P3.49.
+\bibitem{paley} R. E. A. C. Paley,
+\href{https://doi.org/10.1002/sapm1933121311}{On orthogonal matrices},
+\emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{gs} J. M. Goethals and J. J. Seidel,
+\href{https://doi.org/10.1017/S144678870000673X}{A skew Hadamard matrix of order 36},
+\emph{J. Austral. Math. Soc.} \textbf{11} (1970), 343--344.
+\bibitem{dj276} D. \v Z. Djokovi\'c,
+\href{https://arxiv.org/abs/2301.02751}{Hadamard matrices: skew of orders 276, 292 and symmetric 372},
+arXiv:2301.02751 (2023).
+\bibitem{dj532} D. \v Z. Djokovi\'c,
+Ten new orders for Hadamard matrices of skew type,
+\emph{Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat.} \textbf{3} (1992), 47--59.
+\bibitem{serre} J.-P. Serre, \emph{A Course in Arithmetic},
+Springer, 1973.
+\bibitem{landau} E. Landau, \"Uber die Einteilung der positiven ganzen
+Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven
+Zusammensetzung erforderlichen Quadrate,
+\emph{Arch. Math. Phys.} (3) \textbf{13} (1908), 305--312.
+\end{thebibliography}
+\end{document}
