@@ -10,7 +10,7 @@
 
 把行数写成 $n=4q-2$。论文给出了两条算术判据。随着考察的范围扩大，满足其中至少一条的参数 $q$ 所占的比例趋于 9/16。在这些行数上最多有 $n+1$ 列。结合文中的另外两种论证和已有构造，在 270 行以内，2019 年论文留下的 31 个行数由此有了确切答案。对于 $n=2^m-2$ 且 $m\ge4$，最大列数一律是 $n+1$。完整猜想仍有未解决的情形，例如 38 行。
 
-[英文论文 PDF](paper.pdf) · [LaTeX 原稿](paper.tex) · [26 行试验表](design-26.txt) · [34 行试验表](design-34.txt) · [核验程序](verify.py)
+[英文论文 PDF](https://raw.githubusercontent.com/Utopian804/math/0d56ad36ab00b317b2ffc3babaa221e3f32ce198/papers/arithmetic-width/paper.pdf) · [LaTeX 原稿](paper.tex) · [26 行试验表](design-26.txt) · [34 行试验表](design-34.txt) · [核验程序](verify.py)
 
 ## Reproduction
 

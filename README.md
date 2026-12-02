@@ -4,7 +4,7 @@ AI-assisted mathematical research, proofs, and reproducible experiments.
 
 ## 26 行和 34 行的最大列数
 
-新预印本证明，在每列正负号一样多、每两列的相关程度都尽可能低的条件下，26 行最多放 27 列，34 行最多放 35 列。论文还给出了无穷多个行数的上界和精确值。该稿尚未经同行评审。[论文 PDF](papers/arithmetic-width/paper.pdf) · [中文说明与核验材料](papers/arithmetic-width/README.md)
+新预印本证明，在每列正负号一样多、每两列的相关程度都尽可能低的条件下，26 行最多放 27 列，34 行最多放 35 列。论文还给出了无穷多个行数的上界和精确值。该稿尚未经同行评审。[论文 PDF](https://raw.githubusercontent.com/Utopian804/math/0d56ad36ab00b317b2ffc3babaa221e3f32ce198/papers/arithmetic-width/paper.pdf) · [中文说明与核验材料](papers/arithmetic-width/README.md)
 
 ## 两个开关的覆盖问题
 
