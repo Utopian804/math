@@ -6,6 +6,8 @@ AI-assisted mathematical research, proofs, and reproducible experiments.
 
 ## 阅读与复现
 
+[逐项原创性复核](research/independent-priority-audit.md)解释哪些结论已有、哪些定理值得送审。[2019 年文献核对](references/morales-2019.md)列出已读到的公式、全文入口和待比对内容。
+
 先看[中文研究说明](papers/中文研究说明.md)、[英文论文 PDF](papers/balance-threshold.pdf)或 [LaTeX 源稿](papers/balance-threshold.tex)。[内部审查](research/higher-index-review.md)记录了对证明与原创性的核查。[研究背景](RESEARCH.md)、[证明索引](PROOF.md)、[复现方法](EXPERIMENTS.md)和[后续问题](NEXT_STEPS.md)供继续研究时使用。
 
 在项目根目录运行 `python src/check_balance_witnesses.py` 可独立检查六个小例子的所有开关对。运行 `python src/ordered_hadamard.py --order 28` 可直接生成指标 6 的最优表；运行 `python src/column_skew_family.py 32` 可从公式生成并检查 62 轮、63 个开关的例子。两条命令只需 Python 3.10 或更新版本。部分推导还可以用 [Lean 4](proofs/README.md) 重跑。

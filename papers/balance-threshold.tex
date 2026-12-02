@@ -67,6 +67,8 @@ covering arrays explicitly connects the two design settings \cite{akhtar}.
 Our upper bound treats arbitrary numbers of unbalanced columns under the
 four individual cell constraints. The equality construction determines the
 extremum for one particular nonconstant weight profile as well.
+At index one, the six-row threshold already follows from
+Choi, Kim and Oh \cite[Theorem~3.9]{cko}.
 
 \section{Why a wide array must be balanced}
 Write a zero as \(+1\) and a one as \(-1\). Complement each unbalanced
@@ -169,12 +171,28 @@ for \(q\equiv1\pmod4\) and by doubling order \(q+1\) for
 \(q\equiv3\pmod4\) \cite{paley}.
 \end{proof}
 
+In set notation this rule applies classical set shifts
+\cite[\S2]{frankl}. The normalized Hadamard design has blocks of size
+\(2\lambda+1\) with pairwise intersection \(\lambda\). Fix a point \(p\)
+in a block \(B_0\). In order over \(i\in B_0\setminus\{p\}\), shift \(p\)
+to \(i\) in each block still containing \(p\) and missing \(i\).
+There is no collision with a target already present: a block still
+containing \(p\) meets any current block without \(p\) in at most
+\(\lambda\) points, whereas it would meet a coincident target in
+\(2\lambda\). Only \(B_0\) retains \(p\); deleting \(p\) gives the
+negative supports above. The inner-product calculation proves that
+all four joint counts meet the required threshold.
+
 A final change of a positive entry of \(u_0\) makes the entire array
 balanced and changes its zero inner products to \(\pm2\). Thus the
 existence of an ordinary Hadamard matrix of order \(N+2\) suffices
 for the balanced width bound \(B(N,2)\ge N+1\) as well. Morales et
 al.\ \cite{mba} obtain the same implication assuming a skew-type
-Hadamard matrix of that order.
+Hadamard matrix of that order and already give the balanced lower bound
+for admissible \(N\le270\). For example, at \(N=354\) our construction
+uses an ordinary matrix of order 356, an order for which the 2025
+census \cite[Table~5]{cp} listed no skew matrix. It gives
+\(U_{88}=355\) and \(B(354,2)\ge355\); the latter is a lower bound only.
 
 \section{A paired construction attaining the bound}
 Signed block doubling has earlier uses in supersaturated design
@@ -539,6 +557,16 @@ agents developed the arguments, wrote the programs and prepared this
 draft. No human author or institutional affiliation has been assigned.
 
 \begin{thebibliography}{99}
+\bibitem{cko} S. Choi, H. K. Kim and D. Y. Oh,
+\href{https://arxiv.org/abs/1111.0587}{Structures and lower bounds for binary covering arrays},
+arXiv:1111.0587 (2011).
+\bibitem{frankl} P. Frankl,
+\href{https://www.renyi.hu/~pfrankl/1987-4.pdf}{The shifting technique in extremal set theory},
+in \emph{Surveys in Combinatorics 1987}, London Math. Soc. Lecture Note
+Ser. \textbf{123} (1987), 81--110.
+\bibitem{cp} M. Cati and D. V. Pasechnik,
+\href{https://arxiv.org/abs/2411.18897v2}{A database of constructions of Hadamard matrices},
+arXiv:2411.18897v2 (2025).
 \bibitem{ct} C.-S. Cheng and B. Tang,
 \href{https://academic.oup.com/biomet/article-abstract/88/4/1169/226085}{Upper bounds on the number of columns in supersaturated designs},
 \emph{Biometrika} \textbf{88} (2001), 1169--1174.

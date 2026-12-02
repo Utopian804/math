@@ -2,6 +2,8 @@
 
 ## 普通 Hadamard 阵到精确最优表
 
+为比较 2019 年的斜型条件，另取[公开的 356 阶普通矩阵](https://www.math74.com/Hadamard/00/Hadamard_0356.png)。下载后运行 `python src/check_shift_equivalence.py Hadamard_0356.png`（需要 Pillow）。程序逐项确认图中每个 2×2 色块颜色一致，再用原构造核对输入正交性。它从集合定义直接执行经典移位，将结果与符号算法逐列比较。两张 354×355 表逐位相同，176 个区组换了点。混合表全部列对满足指标 88。再补一个点后，62,835 对平衡列中，41,713 对的交集有 88 个点，21,122 对的交集有 89 个点。原始 PNG 的 SHA-256 为 `b2478a8f6748c6a24886e07a777d2abd095148ddd8960345af3b5a2612afb6da`。
+
 在根目录运行 `python src/ordered_hadamard.py --order 28` 就能从 28 阶母阵得到 26×27 的最优表。程序先比较母阵所有行对，再在生成的二元表中逐对计算四种设置的次数。内置的简单构造支持部分阶数，其他普通 Hadamard 阵可用 `--input` 读入方形的 +1/−1 文本矩阵。
 
 另用 Egan 等人公开的矩阵实际重放了 668、2392 两阶。原始 PNG 是一像素一个数、仅含两色的矩阵数据。下载到临时目录，安装 Pillow 后运行 `python src/ordered_hadamard.py --image Hadamard_2392.png`。两个输入的 SHA-256 如下，外部原始文件未随项目上传。[作者的矩阵库](https://www.math74.com/Hadamard/) · [核验记录](data/ordered_archive_checks.txt)
