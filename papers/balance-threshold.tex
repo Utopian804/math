@@ -21,7 +21,9 @@ forces the number of columns to be at most \(N+1\). Whenever there is
 a Hadamard matrix of order \(N+2\), an ordered change of entries after
 deleting two rows attains the bound with exactly one unbalanced column.
 This determines the extremum for \(1\le\lambda\le597\) and for infinitely
-many larger indices. We also characterize maximizers whose balanced columns occur in pairs on the
+many larger indices. Balancing the last column also establishes
+Conjecture~1 of Morales, Bulutoglu and Arasu at every such order.
+We also characterize maximizers whose balanced columns occur in pairs on the
 larger block. At even index, fully paired arrays have width at most
 \(N-3\), attained whenever a Hadamard matrix of order \(2\lambda\)
 exists. Increasing the width by even one column beyond \(N-3\) forces
@@ -186,10 +188,12 @@ all four joint counts meet the required threshold.
 A final change of a positive entry of \(u_0\) makes the entire array
 balanced and changes its zero inner products to \(\pm2\). Thus the
 existence of an ordinary Hadamard matrix of order \(N+2\) suffices
-for the balanced width bound \(B(N,2)\ge N+1\) as well. Morales et
-al.\ \cite{mba} obtain the same implication assuming a skew-type
-Hadamard matrix of that order and already give the balanced lower bound
-for admissible \(N\le270\). For example, at \(N=354\) our construction
+for \(B(N,2)\ge N+1\), the lower bound proposed in
+\cite[Conjecture~1]{mba}. Their Theorem~5 assumes a skew-type
+Hadamard matrix of that order and already gives the lower bound for
+admissible \(N\le270\) using the matrices then known. Their stronger
+Conjecture~2 on the exact balanced width and on equiangular lines
+does not follow. For example, at \(N=354\) our construction
 uses an ordinary matrix of order 356, an order for which the 2025
 census \cite[Table~5]{cp} listed no skew matrix. It gives
 \(U_{88}=355\) and \(B(354,2)\ge355\); the latter is a lower bound only.
@@ -204,7 +208,8 @@ balanced sign columns \(e_j\) of length \(v-2\) whose pairwise inner
 products have absolute value two.
 \end{lemma}
 \begin{proof}
-We use the skew Hadamard construction of Morales et al.\ \cite{mba}.
+We reproduce the construction and proof in \cite[Theorem~5]{mba},
+which those authors credit to their anonymous referee.
 Let \(H H^\top=vI\) and \(H+H^\top=2I\). Conjugate \(H\) by a diagonal
 sign matrix to make its first row all ones. Put \(q=v-1\). The block form
 \[
@@ -557,6 +562,8 @@ agents developed the arguments, wrote the programs and prepared this
 draft. No human author or institutional affiliation has been assigned.
 
 \begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
 \bibitem{cko} S. Choi, H. K. Kim and D. Y. Oh,
 \href{https://arxiv.org/abs/1111.0587}{Structures and lower bounds for binary covering arrays},
 arXiv:1111.0587 (2011).

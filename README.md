@@ -6,7 +6,7 @@ AI-assisted mathematical research, proofs, and reproducible experiments.
 
 ## 阅读与复现
 
-[逐项原创性复核](research/independent-priority-audit.md)解释哪些结论已有、哪些定理值得送审。[2019 年文献核对](references/morales-2019.md)列出已读到的公式、全文入口和待比对内容。
+[逐项原创性复核](research/independent-priority-audit.md)解释哪些结论已有、哪些定理值得送审。[2019 年文献核对](references/morales-2019.md)按 31 页作者接收稿给出定理编号、页码和两个公开猜想的进展。
 
 先看[中文研究说明](papers/中文研究说明.md)、[英文论文 PDF](papers/balance-threshold.pdf)或 [LaTeX 源稿](papers/balance-threshold.tex)。[内部审查](research/higher-index-review.md)记录了对证明与原创性的核查。[研究背景](RESEARCH.md)、[证明索引](PROOF.md)、[复现方法](EXPERIMENTS.md)和[后续问题](NEXT_STEPS.md)供继续研究时使用。
 

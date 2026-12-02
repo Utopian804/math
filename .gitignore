@@ -24,3 +24,6 @@ credentials*.json
 application_default_credentials.json
 service-account*.json
 billing-export*/
+
+# Publisher copies retained for local reading only
+/references/local-reading/
